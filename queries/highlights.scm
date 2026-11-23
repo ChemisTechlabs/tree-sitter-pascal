@@ -1,345 +1,305 @@
-; -- Keywords
+; Pascal Keywords
 [
-	(kProgram)
-	(kLibrary)
-	(kUnit)
-	(kUses)
-
-	(kBegin)
-	(kEnd)
-	(kAsm)
-
-	(kVar)
-	(kThreadvar)
-	(kConst)
-	(kResourcestring)
-	(kConstref)
-	(kOut)
-	(kType)
-	(kLabel)
-	(kExports)
-
-	(kAbsolute)
-
-	(kProperty)
-	(kRead)
-	(kWrite)
-	(kImplements)
-	(kDefault)
-	(kNodefault)
-	(kStored)
-	(kIndex)
-	(kDispId)
-
-	(kClass)
-	(kInterface)
-	(kDispInterface)
-	(kObject)
-	(kRecord)
-	(kObjcclass)
-	(kObjccategory)
-	(kObjcprotocol)
-	(kArray)
-	(kFile)
-	(kString)
-	(kSet)
-	(kOf)
-	(kHelper)
-	(kPacked)
-
-	(kGeneric)
-	(kSpecialize)
-
-	(kFunction)
-	(kProcedure)
-	(kConstructor)
-	(kDestructor)
-	(kOperator)
-	(kReference)
-
-	(kInterface)
-	(kImplementation)
-	(kInitialization)
-	(kFinalization)
-
-	(kPublished)
-	(kPublic)
-	(kProtected)
-	(kPrivate)
-	(kStrict)
-	(kRequired)
-	(kOptional)
-
-	(kForward)
-
-	(kStatic)
-	(kVirtual)
-	(kAbstract)
-	(kSealed)
-	(kDynamic)
-	(kOverride)
-	(kOverload)
-	(kReintroduce)
-	(kInherited)
-	(kInline)
-
-	(kStdcall)
-	(kCdecl)
-	(kCppdecl)
-	(kPascal)
-	(kRegister)
-	(kMwpascal)
-	(kExternal)
-	(kName)
-	(kMessage)
-	(kDeprecated)
-	(kExperimental)
-	(kPlatform)
-	(kUnimplemented)
-	(kCvar)
-	(kExport)
-	(kFar)
-	(kNear)
-	(kSafecall)
-	(kAssembler)
-	(kNostackframe)
-	(kInterrupt)
-	(kNoreturn)
-	(kIocheck)
-	(kLocal)
-	(kHardfloat)
-	(kSoftfloat)
-	(kMs_abi_default)
-	(kMs_abi_cdecl)
-	(kSaveregisters)
-	(kSysv_abi_default)
-	(kSysv_abi_cdecl)
-	(kVectorcall)
-	(kVarargs)
-	(kWinapi)
-	(kAlias)
-	(kDelayed)
-
-	(kFor)
-	(kTo)
-	(kDownto)
-	(kIf)
-	(kThen)
-	(kElse)
-	(kDo)
-	(kWhile)
-	(kRepeat)
-	(kUntil)
-	(kTry)
-	(kExcept)
-	(kFinally)
-	(kRaise)
-	(kOn)
-	(kCase)
-	(kWith)
-	(kGoto)
+  (kProgram)
+  (kLibrary)
+  (kUnit)
+  (kUses)
+  (kBegin)
+  (kEnd)
+  (kAsm)
+  (kVar)
+  (kThreadvar)
+  (kConst)
+  (kResourcestring)
+  (kConstref)
+  (kOut)
+  (kType)
+  (kLabel)
+  (kExports)
+  (kAbsolute)
+  (kProperty)
+  (kRead)
+  (kWrite)
+  (kImplements)
+  (kDefault)
+  (kNodefault)
+  (kStored)
+  (kIndex)
+  (kDispId)
+  (kClass)
+  (kInterface)
+  (kDispInterface)
+  (kObject)
+  (kRecord)
+  (kObjcclass)
+  (kObjccategory)
+  (kObjcprotocol)
+  (kArray)
+  (kFile)
+  (kString)
+  (kSet)
+  (kOf)
+  (kHelper)
+  (kPacked)
+  (kGeneric)
+  (kSpecialize)
+  (kFunction)
+  (kProcedure)
+  (kConstructor)
+  (kDestructor)
+  (kOperator)
+  (kReference)
+  (kImplementation)
+  (kInitialization)
+  (kFinalization)
+  (kPublished)
+  (kPublic)
+  (kProtected)
+  (kPrivate)
+  (kStrict)
+  (kRequired)
+  (kOptional)
+  (kForward)
+  (kStatic)
+  (kVirtual)
+  (kAbstract)
+  (kSealed)
+  (kDynamic)
+  (kOverride)
+  (kOverload)
+  (kReintroduce)
+  (kInherited)
+  (kInline)
+  (kStdcall)
+  (kCdecl)
+  (kCppdecl)
+  (kPascal)
+  (kRegister)
+  (kMwpascal)
+  (kExternal)
+  (kName)
+  (kMessage)
+  (kDeprecated)
+  (kExperimental)
+  (kPlatform)
+  (kUnimplemented)
+  (kCvar)
+  (kExport)
+  (kFar)
+  (kNear)
+  (kSafecall)
+  (kAssembler)
+  (kNostackframe)
+  (kInterrupt)
+  (kNoreturn)
+  (kIocheck)
+  (kLocal)
+  (kHardfloat)
+  (kSoftfloat)
+  (kMs_abi_default)
+  (kMs_abi_cdecl)
+  (kSaveregisters)
+  (kSysv_abi_default)
+  (kSysv_abi_cdecl)
+  (kVectorcall)
+  (kVarargs)
+  (kWinapi)
+  (kAlias)
+  (kDelayed)
+  (kFor)
+  (kTo)
+  (kDownto)
+  (kIf)
+  (kThen)
+  (kElse)
+  (kDo)
+  (kWhile)
+  (kRepeat)
+  (kUntil)
+  (kTry)
+  (kExcept)
+  (kFinally)
+  (kRaise)
+  (kOn)
+  (kCase)
+  (kWith)
+  (kGoto)
+  (kOr)
+  (kXor)
+  (kDiv)
+  (kMod)
+  (kAnd)
+  (kShl)
+  (kShr)
+  (kNot)
+  (kIs)
+  (kAs)
+  (kIn)
+  (kNil)
 ] @keyword
 
-; -- Punctuation & operators
-
+; Builtin constants
 [
-	"("
-	")"
-	"["
-	"]"
+  (kTrue)
+  (kFalse)
+] @boolean
+
+; Punctuation - brackets
+[
+  "("
+  ")"
+  "["
+  "]"
 ] @punctuation.bracket
 
+; Punctuation - delimiters
 [
-	";"
-	","
-	":"
-	".."
-	(kEndDot)
+  ";"
+  ","
+  ":"
+  ".."
+  (kEndDot)
 ] @punctuation.delimiter
 
+; Operators
 [
-	(kDot)
-	(kAdd)
-	(kSub)
-	(kMul)
-	(kFdiv)
-	(kAssign)
-	(kAssignAdd)
-	(kAssignSub)
-	(kAssignMul)
-	(kAssignDiv)
-	(kEq)
-	(kLt)
-	(kLte)
-	(kGt)
-	(kGte)
-	(kNeq)
-	(kAt)
-	(kHat)
+  (kDot)
+  (kAdd)
+  (kSub)
+  (kMul)
+  (kFdiv)
+  (kAssign)
+  (kAssignAdd)
+  (kAssignSub)
+  (kAssignMul)
+  (kAssignDiv)
+  (kEq)
+  (kLt)
+  (kLte)
+  (kGt)
+  (kGte)
+  (kNeq)
+  (kAt)
+  (kHat)
 ] @operator
 
-; technically operators, but better to render as reserved words
-[
-	(kOr)
-	(kXor)
-	(kDiv)
-	(kMod)
-	(kAnd)
-	(kShl)
-	(kShr)
-	(kNot)
-	(kIs)
-	(kAs)
-	(kIn)
-] @keyword
+; Highlight overloaded operator identifiers
+(operatorName) @operator
 
-; -- Builtin constants
+; Literals
+(literalNumber) @number
+(literalString) @string
+(literalChar) @string.special
 
-[
-	(kTrue)
-	(kFalse)
-] @constant;
+; Comments
+(comment) @comment
+((comment) @comment.doc
+  (#match? @comment.doc "^///"))
 
-; arguably a constant, but we highlight it as a keyword
-[
-	(kNil)
-] @keyword
+; Preprocessor node (e.g. {$IFDEF ...}).
+(pp) @preproc
 
-; -- Literals
-
-(literalNumber)   @number
-(literalString)   @string
-
-; -- Comments
-(comment)         @comment
-(pp)              @keyword
-
-; -- Type declaration
-
+; Type declarations
 (declType name: (identifier) @type)
 (declType name: (genericTpl entity: (identifier) @type))
 
-; -- Procedure & function declarations
-
-; foobar
+; Function and procedure declarations
 (declProc name: (identifier) @function)
-; foobar<t>
 (declProc name: (genericTpl entity: (identifier) @function))
-; foo.bar
 (declProc name: (genericDot rhs: (identifier) @function))
-; foo.bar<t>
 (declProc name: (genericDot rhs: (genericTpl entity: (identifier) @function)))
 
-; Treat property declarations like functions
+(declProc name: (typerefDot rhs: (identifier) @function))
+(declProc name: (typerefDot lhs: (identifier) @type rhs: (identifier) @function))
 
-(declProp name: (identifier) @function)
+; Property declarations
+(declProp name: (identifier) @property)
 
-; -- Function parameters
+; Function parameters
+(declArg name: (identifier) @variable)
 
-(declArg name: (identifier) @variable.parameter)
+; Template parameters
+(genericArg name: (identifier) @type)
+(genericArg type: (typeref) @type)
 
-; -- Template parameters
+; Exception parameters
+(exceptionHandler variable: (identifier) @variable)
 
-(genericArg	name: (identifier) @type.parameter)
-(genericArg	type: (typeref) @type)
+; Type references - more specific patterns first
+(typeref (identifier) @type)
+(declString (kString) @type)
+(declArray (kArray) @type)
+(declFile (kFile) @type)
+(declSet (kSet) @type)
+(declMetaClass (kClass) @type)
 
-(genericDot (identifier) @type)
-(genericDot (genericTpl entity: (identifier) @type))
+;Highlight generics i.e TList<>
+(typerefTpl entity: (identifier) @type)
 
-; -- Exception parameters
-(exceptionHandler variable: (identifier) @variable.parameter)
+(typerefDot rhs: (identifier) @type)
+(typerefPtr (identifier) @type)
 
-; -- Type usage
-
-(typeref) @type
-
-; -- Constant usage
-
+; Constants and labels
 [
-	(caseLabel)
-	(label)
-] @constant;
+  (caseLabel)
+  (label)
+] @label
 
-
-;;; ---------------------------------------------- ;;;
-;;; EVERYTHING BELOW THIS IS OF QUESTIONABLE VALUE ;;;
-;;; ---------------------------------------------- ;;;
-
-; -- Break, Continue & Exit
-; (Not ideal: ideally, there would be a way to check if these special
-; identifiers are shadowed by a local variable)
-(statement ((identifier) @keyword
- (#match? @keyword "^[eE][xX][iI][tT]$")))
-(statement (exprCall entity: ((identifier) @keyword
- (#match? @keyword "^[eE][xX][iI][tT]$"))))
-(statement ((identifier) @keyword
- (#match? @keyword "^[bB][rR][eE][aA][kK]$")))
-(statement ((identifier) @keyword
- (#match? @keyword "^[cC][oO][nN][tT][iI][nN][uU][eE]$")))
-
-; -- Procedure name in calls with parentheses
-; (Pascal doesn't require parentheses for procedure calls, so this will not
-; detect all calls)
-
-; foobar
-(exprCall entity: (identifier) @function)
-; foobar<t>
-(exprCall entity: (exprTpl entity: (identifier) @function))
-; foo.bar
-(exprCall entity: (exprDot rhs: (identifier) @function))
-; foo.bar<t>
-(exprCall entity: (exprDot rhs: (exprTpl entity: (identifier) @function)))
-
-; -- Heuristic for procedure/function calls without parentheses
-; (If a statement consists only of an identifier, assume it's a procedure)
-; (This will still not match all procedure calls, and also may produce false
-; positives in rare cases, but only for nonsensical code)
-
-(statement (identifier) @function)
-(statement (exprDot rhs: (identifier) @function))
-(statement (exprTpl entity: (identifier) @function))
-(statement (exprDot rhs: (exprTpl entity: (identifier) @function)))
-
-; -- Variable & constant declarations
-; (This is only questionable because we cannot detect types of identifiers
-; declared in other units, so the results will be inconsistent)
-
+; Variable and constant declarations
 (declVar name: (identifier) @variable)
 (declField name: (identifier) @variable)
 (declConst name: (identifier) @constant)
 (declEnumValue name: (identifier) @constant)
 
-; -- Identifier type inferrence
+; Function calls
+(exprCall (identifier) @function)
+(exprCall entity: (exprTpl entity: (identifier) @function))
+(exprCall entity: (exprDot rhs: (identifier) @function))
+(exprCall entity: (exprDot rhs: (exprTpl entity: (identifier) @function)))
 
-; vERY QUESTIONABLE: Highlighting of identifiers based on spelling
-(exprBinary ((identifier) @constant
- (#match? @constant "^[A-Z][A-Z0-9_]+$|^[a-z]{2}[A-Z].+$")))
-(exprUnary ((identifier) @constant
- (#match? @constant "^[A-Z][A-Z0-9_]+$|^[a-z]{2}[A-Z].+$")))
-(assignment rhs: ((identifier) @constant
- (#match? @constant "^[A-Z][A-Z0-9_]+$|^[a-z]{2}[A-Z].+$")))
-(exprBrackets ((identifier) @constant
- (#match? @constant "^[A-Z][A-Z0-9_]+$|^[a-z]{2}[A-Z].+$")))
-(exprParens ((identifier) @constant
- (#match? @constant "^[A-Z][A-Z0-9_]+$|^[a-z]{2}[A-Z].+$")))
-;(exprDot rhs: ((identifier) @constant
-; (#match? @constant "^[A-Z][A-Z0-9_]+$|^[a-z]{1,2}[A-Z].+$")))
-(exprTpl args: ((identifier) @constant
- (#match? @constant "^[A-Z][A-Z0-9_]+$|^[a-z]{2}[A-Z].+$")))
-(exprArgs ((identifier) @constant
- (#match? @constant "^[A-Z][A-Z0-9_]+$|^[a-z]{2}[A-Z].+$")))
-;(declEnumValue ((identifier) @constant
-; (#match? @constant "^[A-Z][A-Z0-9_]+$|^[a-z]{1,2}[A-Z].+$")))
-;(defaultValue ((identifier) @constant
-; (#match? @constant "^[A-Z][A-Z0-9_]+$|^[a-z]{1,2}[A-Z].+$")))
+; Dot notation field access
+(exprDot rhs: (identifier) @property)
 
-; -- Use scoping information for additional highlighting. THIS NEED TO BE LAST.
-; FIXME: Right now this is buggy, because in case of something like this:
-;   procedure (x: integer);
-;   begin
-;     a.x;
-;   end;
-; The x in a.x would be highlighted as a parameter. Not what we want! We have to
-; come up with a more specific rule. Only the left-most identifier should be
-; matched.
-(identifier)      @identifier
+; Generic types and functions
+(genericDot (identifier) @type)
+(genericDot (genericTpl entity: (identifier) @type))
+
+; Highlight generic argument identifiers as types
+(typerefArgs (identifier) @type)
+
+; Exit, Break, Continue statements
+(statement ((identifier) @keyword
+  (#match? @keyword "^[eE][xX][iI][tT]$")))
+(statement (exprCall entity: ((identifier) @keyword
+  (#match? @keyword "^[eE][xX][iI][tT]$"))))
+(statement ((identifier) @keyword
+  (#match? @keyword "^[bB][rR][eE][aA][kK]$")))
+(statement ((identifier) @keyword
+  (#match? @keyword "^[cC][oO][nN][tT][iI][nN][uU][eE]$")))
+
+; Program/Unit/Library names - highlight like Go package names
+(program (moduleName (identifier) @namespace))
+(unit (moduleName (identifier) @namespace))
+(library (moduleName (identifier) @namespace))
+
+;Highlight uses-clause units as namespaces (e.g. uses System.SysUtils, Vcl.Forms;)
+(declUses (moduleName (identifier) @namespace))
+
+; Variable type references in declarations
+(declVar type: (type (typeref (identifier) @type)))
+(declVar type: (type (declString (kString) @type)))
+(declVar type: (type (declArray (kArray) @type)))
+(declVar type: (type (declFile (kFile) @type)))
+(declVar type: (type (declSet (kSet) @type)))
+
+; Additional type reference captures
+(type (typeref (identifier) @type))
+
+;Highlight attributes
+(procAttribute (identifier) @attribute)
+
+; Statement with single identifier - highlight as function call
+(statement (identifier) @function)
+
+; Default identifier highlighting - catch all, highlighting feels better without this
+; (identifier) @variable
