@@ -6,13 +6,20 @@
       "camelcase": "Pascal",
       "title": "Pascal",
       "scope": "source.pascal",
-      "file-types": ["pas", "pp", "lpr", "dpr", "inc", "p"],
+      "file-types": [
+        "pas",
+        "pp",
+        "lpr",
+        "dpr",
+        "inc",
+        "p"
+      ],
       "injection-regex": "^pascal$",
       "class-name": "TreeSitterPascal"
     }
   ],
   "metadata": {
-    "version": "0.10.0",
+    "version": "0.12.0",
     "license": "MIT",
     "description": "Tree-sitter grammar for Pascal",
     "links": {

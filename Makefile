@@ -1,4 +1,4 @@
-VERSION := 0.10.0
+VERSION := 0.12.0
 
 LANGUAGE_NAME := tree-sitter-pascal
 

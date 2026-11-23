@@ -1,6 +1,6 @@
 {
 	"name": "tree-sitter-pascal",
-	"version": "0.11.0",
+	"version": "0.12.0",
 	"description": "Tree sitter grammar for Pascal (Delphi, Freepascal)",
 	"repository": "https://github.com/ChemisTechlabs/tree-sitter-pascal",
 	"license": "MIT",
