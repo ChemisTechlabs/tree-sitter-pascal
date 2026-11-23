@@ -3,7 +3,7 @@
 	"version": "0.12.0",
 	"description": "Tree sitter grammar for Pascal (Delphi, Freepascal)",
 	"repository": "https://github.com/ChemisTechlabs/tree-sitter-pascal",
-	"license": "MIT",
+	"license": "BSD-3-Clause",
 	"main": "bindings/node",
 	"types": "bindings/node",
 	"keywords": [

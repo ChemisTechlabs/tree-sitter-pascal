@@ -6,7 +6,7 @@ keywords = ["incremental", "parsing", "pascal", "delphi"]
 categories = ["parsing", "text-editors"]
 repository = "https://github.com/ChemisTechlabs/tree-sitter-pascal"
 edition = "2021"
-license = "MIT"
+license = "BSD-3-Clause"
 
 build = "bindings/rust/build.rs"
 include = [
