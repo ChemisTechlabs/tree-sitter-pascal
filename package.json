@@ -2,12 +2,8 @@
 	"name": "tree-sitter-pascal",
 	"version": "0.11.0",
 	"description": "Tree sitter grammar for Pascal (Delphi, Freepascal)",
-	"repository": "https://github.com/Isopod/tree-sitter-pascal",
+	"repository": "https://github.com/ChemisTechlabs/tree-sitter-pascal",
 	"license": "MIT",
-	"author": {
-		"name": "Benjamin Gray",
-		"email": "benjamin@isopod.dev"
-	},
 	"main": "bindings/node",
 	"types": "bindings/node",
 	"keywords": [

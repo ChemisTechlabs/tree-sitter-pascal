@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.13)
 project(tree-sitter-pascal
         VERSION "0.10.0"
         DESCRIPTION "Tree-sitter grammar for Pascal"
-        HOMEPAGE_URL "https://github.com/isopod/tree-sitter-pascal"
+        HOMEPAGE_URL "https://github.com/ChemisTechlabs/tree-sitter-pascal"
         LANGUAGES C)
 
 option(BUILD_SHARED_LIBS "Build using shared libraries" ON)

@@ -6,7 +6,7 @@
       "camelcase": "Pascal",
       "title": "Pascal",
       "scope": "source.pascal",
-      "file-types": ["pp", "lpr", "dpr", "pas"],
+      "file-types": ["pas", "pp", "lpr", "dpr", "inc", "p"],
       "injection-regex": "^pascal$",
       "class-name": "TreeSitterPascal"
     }
@@ -15,13 +15,8 @@
     "version": "0.10.0",
     "license": "MIT",
     "description": "Tree-sitter grammar for Pascal",
-    "authors": [
-      {
-        "name": "Philip Zander"
-      }
-    ],
     "links": {
-      "repository": "https://github.com/Isopod/tree-sitter-pascal"
+      "repository": "https://github.com/ChemisTechlabs/tree-sitter-pascal"
     }
   },
   "bindings": {
