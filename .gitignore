@@ -2,3 +2,8 @@ node_modules
 build
 *.log
 *.wasm
+.build
+target
+prebuilds
+dist
+.DS_Store
