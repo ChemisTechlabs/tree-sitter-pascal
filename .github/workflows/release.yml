@@ -18,3 +18,22 @@ jobs:
         with:
           name: tree-sitter-pascal.wasm
           path: tree-sitter-pascal.wasm
+
+  release:
+    needs: wasm
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: tree-sitter-pascal.wasm
+      - name: Create GitHub release from CHANGELOG
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ github.ref_name#v }}
+        run: |
+          title=$(grep -m1 "^## \[$VERSION\] - " CHANGELOG.md | sed 's/^## //')
+          awk -v v="$VERSION" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/{f=0} f' CHANGELOG.md > release-notes.md
+          gh release create "$GITHUB_REF_NAME" --title "$title" --notes-file release-notes.md --attach tree-sitter-pascal.wasm
