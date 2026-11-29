@@ -7,3 +7,18 @@ target
 prebuilds
 dist
 .DS_Store
+
+# Editor-specific files
+.vscode/
+.zed/
+.idea/
+*.swp
+*.swo
+*~
+
+# Agent-specific files
+.vibe/
+.claude/
+.cursor/
+.windsurf/
+.copilot/
