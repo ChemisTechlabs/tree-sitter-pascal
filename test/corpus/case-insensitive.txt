@@ -1,0 +1,305 @@
+===
+Program module, all-caps keywords
+===
+
+PROGRAM Foo; VAR X: INTEGER; BEGIN X := 1; END.
+
+---
+
+(root
+  (program
+    (kProgram)
+    (moduleName
+      (identifier))
+    (declVars
+      (kVar)
+      (declVar
+        (identifier)
+        (type
+          (typeref
+            (identifier)))))
+    (block
+      (kBegin)
+      (assignment
+        (identifier)
+        (kAssign)
+        (literalNumber))
+      (kEnd))
+    (kEndDot)))
+
+===
+Mixed-case statements
+===
+
+procedure Foo;
+VaR I: InTeGeR;
+BeGiN
+  IF I ThEn I ElSe I;
+  WhIlE I DO I := 2;
+  REPEAT I := 1 UNTIL I;
+  FoR I := 1 To 2 Do I;
+  CASE I OF 1: I; EnD;
+EnD;
+
+---
+
+(root
+  (defProc
+    (declProc
+      (kProcedure)
+      (identifier))
+    (declVars
+      (kVar)
+      (declVar
+        (identifier)
+        (type
+          (typeref
+            (identifier)))))
+    (block
+      (kBegin)
+      (ifElse
+        (kIf)
+        (identifier)
+        (kThen)
+        (statement
+          (identifier))
+        (kElse)
+        (statement
+          (identifier)))
+      (while
+        (kWhile)
+        (identifier)
+        (kDo)
+        (assignment
+          (identifier)
+          (kAssign)
+          (literalNumber)))
+      (repeat
+        (kRepeat)
+        (statements
+          (assignment
+            (identifier)
+            (kAssign)
+            (literalNumber)))
+        (kUntil)
+        (identifier))
+      (for
+        (kFor)
+        (assignment
+          (identifier)
+          (kAssign)
+          (literalNumber))
+        (kTo)
+        (literalNumber)
+        (kDo)
+        (statement
+          (identifier)))
+      (case
+        (kCase)
+        (identifier)
+        (kOf)
+        (caseCase
+          (caseLabel
+            (literalNumber))
+          (statement
+            (identifier)))
+        (kEnd))
+      (kEnd))))
+
+===
+Mixed-case declarations
+===
+
+CoNsT A = 1;
+TyPe
+  TB = ClAsS EnD;
+  TR = ReCoRd EnD;
+PrOcEdUrE P(A: Integer); StDcAlL;
+BeGiN EnD;
+FuNcTiOn F: Integer; StDcAlL;
+BeGiN EnD;
+
+---
+
+(root
+  (declConsts
+    (kConst)
+    (declConst
+      (identifier)
+      (defaultValue
+        (kEq)
+        (literalNumber))))
+  (declTypes
+    (kType)
+    (declType
+      (identifier)
+      (kEq)
+      (declClass
+        (kClass)
+        (kEnd)))
+    (declType
+      (identifier)
+      (kEq)
+      (declClass
+        (kRecord)
+        (kEnd))))
+  (defProc
+    (declProc
+      (kProcedure)
+      (identifier)
+      (declArgs
+        (declArg
+          (identifier)
+          (type
+            (typeref
+              (identifier)))))
+      (procAttribute
+        (kStdcall)))
+    (block
+      (kBegin)
+      (kEnd)))
+  (defProc
+    (declProc
+      (kFunction)
+      (identifier)
+      (typeref
+        (identifier))
+      (procAttribute
+        (kStdcall)))
+    (block
+      (kBegin)
+      (kEnd))))
+
+===
+FPC generic and specialize, mixed case
+===
+
+TyPe
+  GeNeRiC TG<T> = ClAsS EnD;
+  TB = SpEcIaLiZe TG<Integer>;
+
+---
+
+(root
+  (declTypes
+    (kType)
+    (declType
+      (kGeneric)
+      (genericTpl
+        (identifier)
+        (kLt)
+        (genericArgs
+          (genericArg
+            (identifier)))
+        (kGt))
+      (kEq)
+      (declClass
+        (kClass)
+        (kEnd)))
+    (declType
+      (identifier)
+      (kEq)
+      (type
+        (typeref
+          (kSpecialize)
+          (typerefTpl
+            (identifier)
+            (kLt)
+            (typerefArgs
+              (identifier))
+            (kGt)))))))
+
+===
+Word operators, mixed case
+===
+
+BEGIN
+  A := B DiV C MoD D;
+  A := E AnD F Or G;
+  A := NoT H ShL I;
+  A := J In S;
+  A := K Is T;
+  A := K As T;
+END
+
+---
+
+(root
+  (blockTr
+    (kBegin)
+    (assignment
+      (identifier)
+      (kAssign)
+      (exprBinary
+        (exprBinary
+          (identifier)
+          (kDiv)
+          (identifier))
+        (kMod)
+        (identifier)))
+    (assignment
+      (identifier)
+      (kAssign)
+      (exprBinary
+        (exprBinary
+          (identifier)
+          (kAnd)
+          (identifier))
+        (kOr)
+        (identifier)))
+    (assignment
+      (identifier)
+      (kAssign)
+      (exprBinary
+        (exprUnary
+          (kNot)
+          (identifier))
+        (kShl)
+        (identifier)))
+    (assignment
+      (identifier)
+      (kAssign)
+      (exprBinary
+        (identifier)
+        (kIn)
+        (identifier)))
+    (assignment
+      (identifier)
+      (kAssign)
+      (exprBinary
+        (identifier)
+        (kIs)
+        (identifier)))
+    (assignment
+      (identifier)
+      (kAssign)
+      (exprBinary
+        (identifier)
+        (kAs)
+        (identifier)))
+    (kEnd)))
+
+===
+Literals, mixed case
+===
+
+BEGIN A := TrUe; B := FaLsE; C := NiL; END
+
+---
+
+(root
+  (blockTr
+    (kBegin)
+    (assignment
+      (identifier)
+      (kAssign)
+      (kTrue))
+    (assignment
+      (identifier)
+      (kAssign)
+      (kFalse))
+    (assignment
+      (identifier)
+      (kAssign)
+      (kNil))
+    (kEnd)))

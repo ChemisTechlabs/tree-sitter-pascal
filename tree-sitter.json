@@ -14,7 +14,7 @@
         "inc",
         "p"
       ],
-      "injection-regex": "^pascal$",
+      "injection-regex": "^[pP][aA][sS][cC][aA][lL]$",
       "class-name": "TreeSitterPascal"
     }
   ],

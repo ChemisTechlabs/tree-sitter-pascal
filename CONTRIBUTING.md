@@ -37,3 +37,8 @@
   Flip the recipe direction when this repository becomes canonical.
 - Keep dialect feature flags at the top of `grammar.js` documented in the
   README's dialect matrix.
+- Reserved words are case-insensitive: every word-like keyword token in
+  `grammar.js` must keep the `/i` regex flag (e.g. `/begin/i`). Never use
+  `(?i)` inline in `queries/` — native tree-sitter (Rust regex) and
+  web-tree-sitter (JS RegExp) disagree on it; write explicit `[xX]` classes
+  instead.
