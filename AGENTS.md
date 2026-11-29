@@ -31,11 +31,21 @@ Editor and agent dot directories (`.zed/`, `.vscode/`, `.idea/`, `.vibe/`, `.aid
 
 GitHub releases are derived from `CHANGELOG.md` (Keep a Changelog format) and the version tags. Never hand-write release notes.
 
-1. Move the `[Unreleased]` entries into a new `## [<version>] - <date>` section in `CHANGELOG.md`.
-2. Propagate the version with `just bump <version>` (updates `tree-sitter.json` and all other manifests; see `CONTRIBUTING.md`).
-3. Commit and tag `v<version>` (e.g. `v0.12.0`). The tag must match the new CHANGELOG section and the manifests' version.
-4. Create the GitHub release for that tag with:
-   - Title: the CHANGELOG heading verbatim, e.g. `[0.12.0] - 2026-11-23`.
+1. Run `tree-sitter generate` and commit any resulting changes under `src/` (`parser.c`, `grammar.json`, `tree_sitter/`). CI fails if the committed parser is not in sync with `grammar.js`. Run `tree-sitter test` to confirm the grammar still passes its corpus.
+2. Move the `[Unreleased]` entries into a new `## [<version>] - <date>` section in `CHANGELOG.md`.
+3. Propagate the version with `just bump <version>` (updates `tree-sitter.json` and all other manifests; see `CONTRIBUTING.md`).
+4. Commit and tag `v<version>` (e.g. `v0.13.0`). The tag must point at the release commit and match the new CHANGELOG section and the manifests' version.
+5. Push the tag to `origin`.
+6. Create the GitHub release for that tag with:
+   - Title: the CHANGELOG heading verbatim, e.g. `[0.13.0] - 2026-11-29`.
    - Body: the content of that version's CHANGELOG section verbatim.
 
 The latest GitHub release must always mirror the latest `v*` tag and its CHANGELOG section.
+
+## Push Hooks
+
+`.githooks/pre-push` enforces the release steps above on every `v*` tag push: tag points at HEAD, CHANGELOG section and all manifests match the tag version, `src/` is in sync with `grammar.js` (same `npx tree-sitter generate` + `git diff --exit-code -- src/` check as CI), and `npx tree-sitter test` passes. Enable it once per clone with:
+
+```bash
+git config core.hooksPath .githooks
+```
