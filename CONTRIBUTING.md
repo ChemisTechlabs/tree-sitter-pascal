@@ -32,9 +32,9 @@
 
 ## Notes
 
-- `just sync-queries` currently copies queries **from** the zed-pascal
-  extension **into** `queries/` (the extension is the source of truth).
-  Flip the recipe direction when this repository becomes canonical.
+- `queries/` here is the source of truth: `just sync-queries` copies the
+  `queries/*.scm` files **to** `../zed-pascal/languages/pascal/`. Run it
+  after changing queries here.
 - Keep dialect feature flags at the top of `grammar.js` documented in the
   README's dialect matrix.
 - Reserved words are case-insensitive: every word-like keyword token in

@@ -7,22 +7,22 @@ ZED_PASCAL := "../zed-pascal"
 
 # Sync language queries.
 #
-# Direction (for now): zed-pascal is the source of truth, so this copies
-# FROM ../zed-pascal/languages/pascal/*.scm INTO ./queries/.
-# When this repository becomes canonical, flip the recipe to copy
-# queries/ -> ../zed-pascal/languages/pascal/ and run it before bumping
-# the grammar rev pin in zed-pascal's extension.toml.
+# Direction: tree-sitter-pascal is canonical. This copies FROM
+# ./queries/*.scm INTO ../zed-pascal/languages/pascal/. Run it after
+# changing queries/ here, and before bumping the grammar rev pin in
+# zed-pascal's extension.toml. Only *.scm files are copied; zed-pascal's
+# config.toml is left untouched.
 sync-queries:
     #!/usr/bin/env bash
     set -euo pipefail
-    src="{{ZED_PASCAL}}/languages/pascal"
-    if [ ! -d "$src" ]; then
-        echo "error: $src not found (expected a sibling zed-pascal checkout)"
+    dst="{{ZED_PASCAL}}/languages/pascal"
+    if [ ! -d "$dst" ]; then
+        echo "error: $dst not found (expected a sibling zed-pascal checkout)"
         exit 1
     fi
-    mkdir -p queries
-    cp "$src"/*.scm queries/
-    echo "synced $(ls queries/*.scm | wc -l | tr -d ' ') query files from $src"
+    mkdir -p "$dst"
+    cp queries/*.scm "$dst/"
+    echo "synced $(ls queries/*.scm | wc -l | tr -d ' ') query files to $dst"
 
 # Bump the grammar version. tree-sitter.json is the source of truth; the
 # new version is propagated to all other manifests.
