@@ -38,7 +38,9 @@ GitHub releases are derived from `CHANGELOG.md` (Keep a Changelog format) and th
 5. Push the tag to `origin`.
 6. Create the GitHub release for that tag with:
    - Title: the CHANGELOG heading verbatim, e.g. `[0.13.0] - 2026-11-29`.
-   - Body: the content of that version's CHANGELOG section verbatim.
+   - Body: the content of that version's CHANGELOG section verbatim, excluding the
+     `## [<version>] - <date>` heading line (the release title already carries it):
+     `awk '/^## \[<version>\]/{f=1;next} /^## \[/{f=0} f' CHANGELOG.md`.
 
 The latest GitHub release must always mirror the latest `v*` tag and its CHANGELOG section.
 
