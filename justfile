@@ -82,8 +82,16 @@ lint-queries:
     fi
     echo "lint-queries: OK — no engine-divergent regex constructs in queries/*.scm"
 
+# Lint grammar.js with oxlint (per AGENTS.md).
+lint-grammar:
+    oxlint grammar.js
+
+# Check grammar.js formatting with oxfmt (per AGENTS.md).
+fmt-check-grammar:
+    oxfmt --check grammar.js
+
 # Run the tree-sitter corpus tests and parse the examples.
-test: lint-queries
+test: lint-queries lint-grammar fmt-check-grammar
     tree-sitter test
     tree-sitter parse examples/* --quiet --time
 
