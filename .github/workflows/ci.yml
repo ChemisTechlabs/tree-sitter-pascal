@@ -14,6 +14,12 @@ jobs:
         with:
           node-version: 22
       - run: npm install
+      - name: Install just
+        uses: taiki-e/install-action@v2
+        with:
+          tool: just
+      - name: Lint queries for engine-divergent regexes
+        run: just lint-queries
       - name: Check that src/ is up to date
         run: |
           npx tree-sitter generate

@@ -51,7 +51,44 @@ bump level:
     sed -e 's/VERSION "[0-9.]*"/VERSION "'"$new"'"/' CMakeLists.txt > CMakeLists.txt.tmp
     mv CMakeLists.txt.tmp CMakeLists.txt
 
+# Fail if any regex in queries/*.scm uses a construct that diverges between
+# native tree-sitter (Rust regex crate) and web-tree-sitter (JavaScript RegExp):
+# inline flags (?i)/(?s)/(?m)/(?x) (JS RegExp rejects them), named groups (?P<name>
+# (Rust-only; JS uses (?<name>)) and lookaround (?=(?!(?<=(?<! (Rust regex has none).
+# ';'-prefixed comment lines are blanked before scanning so prose mentions
+# of these constructs (e.g. in injections.scm) do not trip the lint, while
+# original line numbers are preserved for the offending file:line output.
+lint-queries:
+    #!/usr/bin/env bash
+    set -euo pipefail
+    rc=0
+    for f in queries/*.scm; do
+        [ -e "$f" ] || continue
+        hits=$(sed 's/^[[:space:]]*;.*$//' "$f" | grep -nE '\(\?[iPmPx]|\(\?<?[=!]' || true)
+        if [ -n "$hits" ]; then
+            echo "error: engine-divergent regex construct(s) in $f:"
+            while IFS= read -r line; do
+                echo "  $f:${line%%:*}:${line#*:}"
+            done <<< "$hits"
+            rc=1
+        fi
+    done
+    if [ "$rc" -ne 0 ]; then
+        echo "lint-queries: FAILED"
+        echo "  remove inline flags (?i)/(?s)/(?m)/(?x), Rust-only (?P<name>) groups and"
+        echo "  lookaround (?=(?!(?<=(?<! ; spell case-insensitivity as [Ss] character"
+        echo "  classes, which both engines accept."
+        exit 1
+    fi
+    echo "lint-queries: OK — no engine-divergent regex constructs in queries/*.scm"
+
 # Run the tree-sitter corpus tests and parse the examples.
-test:
+test: lint-queries
     tree-sitter test
     tree-sitter parse examples/* --quiet --time
+
+# Manual parse-rate benchmark over the default targets (examples, test/fixtures).
+# Not a CI gate. To benchmark other directories, call the script directly:
+#   ./test/bench/bench.sh <dir-or-files...>
+bench:
+    ./test/bench/bench.sh
