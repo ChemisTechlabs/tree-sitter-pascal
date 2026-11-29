@@ -872,11 +872,16 @@ module.exports = grammar({
     declClass: ($) =>
       seq(
         optional($.kPacked),
+        optional(choice($.kAbstract, $.kSealed)),
         choice(
           $.kClass,
           $.kRecord,
           $.kObject,
           ...enable_if(objc, $.kObjcclass, $.kObjccategory, $.kObjcprotocol),
+        ),
+        ...enable_if(
+          objc,
+          optional(seq($.kExternal, optional(seq($.kName, $._expr)))),
         ),
         optional(
           choice(

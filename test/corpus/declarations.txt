@@ -723,3 +723,104 @@ end;
     (block
       (kBegin)
       (kEnd))))
+
+===
+Sealed class
+===
+
+type T = sealed class end;
+
+---
+
+(root
+  (declTypes
+    (kType)
+    (declType
+      (identifier)
+      (kEq)
+      (declClass
+        (kSealed)
+        (kClass)
+        (kEnd)))))
+
+===
+Abstract class with parent
+===
+
+type T = abstract class(TObject) end;
+
+---
+
+(root
+  (declTypes
+    (kType)
+    (declType
+      (identifier)
+      (kEq)
+      (declClass
+        (kAbstract)
+        (kClass)
+        (typeref
+          (identifier))
+        (kEnd)))))
+
+===
+Packed sealed class
+===
+
+type T = packed sealed class end;
+
+---
+
+(root
+  (declTypes
+    (kType)
+    (declType
+      (identifier)
+      (kEq)
+      (declClass
+        (kPacked)
+        (kSealed)
+        (kClass)
+        (kEnd)))))
+
+===
+Class sealed (postfix)
+===
+
+type T = class sealed end;
+
+---
+
+(root
+  (declTypes
+    (kType)
+    (declType
+      (identifier)
+      (kEq)
+      (declClass
+        (kClass)
+        (kSealed)
+        (kEnd)))))
+
+===
+Class abstract with parent (postfix)
+===
+
+type T = class abstract(TObject) end;
+
+---
+
+(root
+  (declTypes
+    (kType)
+    (declType
+      (identifier)
+      (kEq)
+      (declClass
+        (kClass)
+        (kAbstract)
+        (typeref
+          (identifier))
+        (kEnd)))))
+
