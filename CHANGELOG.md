@@ -6,6 +6,26 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.13.0] - 2026-11-29
+
+### Added
+
+- Query linting for engine-divergent regexes, `asm` block injection, and a
+  benchmark target (`queries/`, `2440105`)
+- CI workflow running tree-sitter tests plus a wasm release build
+- `oxlint`/`oxfmt` config and dependencies; `grammar.js` lint and format checks
+- Pascal test fixtures imported from zed-pascal
+- Corpus cases locking in case-insensitive reserved words
+- `queries/` is now the source of truth, synced to zed-pascal via
+  `just sync-queries`
+- Agent policies and guidelines (`AI_POLICY.md`, `AGENTS.md`); GitHub release
+  process documented in `AGENTS.md`
+
+### Fixed
+
+- Accept `abstract`/`sealed` both before and after the `class` keyword
+- Correct `sealed`/`safecall` keyword regexes
+
 ## [0.12.0] - 2026-11-23
 
 ### Changed
