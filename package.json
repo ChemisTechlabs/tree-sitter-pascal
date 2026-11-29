@@ -15,6 +15,8 @@
 		"freepascal"
 	],
 	"devDependencies": {
+		"oxfmt": "^0.80.0",
+		"oxlint": "^1.95.0",
 		"prebuildify": "^6.0.1",
 		"tree-sitter-cli": "^0.25.10"
 	},
@@ -46,5 +48,9 @@
 		"tree_sitter": {
 			"optional": true
 		}
+	},
+	"allowScripts": {
+		"tree-sitter@0.25.1": true,
+		"tree-sitter-cli@0.25.10": true
 	}
 }
