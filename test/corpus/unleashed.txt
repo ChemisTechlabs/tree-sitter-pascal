@@ -1,0 +1,1761 @@
+================================================================================
+Unleashed: digit separators in integer literals
+================================================================================
+
+const a = 1_000_000;
+const b = $FF_FF;
+
+---
+
+(root
+  (declConsts
+    (kConst)
+    (declConst
+      (identifier)
+      (defaultValue
+        (kEq)
+        (literalNumber))))
+  (declConsts
+    (kConst)
+    (declConst
+      (identifier)
+      (defaultValue
+        (kEq)
+        (literalNumber)))))
+
+================================================================================
+Unleashed: digit separators in float literals
+================================================================================
+
+var a: double = 1_000.000_1;
+
+---
+
+(root
+  (declVars
+    (kVar)
+    (declVar
+      name: (identifier)
+      type: (type
+        (typeref
+          (identifier)))
+      defaultValue: (defaultValue
+        (kEq)
+        (literalNumber)))))
+
+================================================================================
+Unleashed: backtick string
+================================================================================
+
+const s = `Hello
+World`;
+
+---
+
+(root
+  (declConsts
+    (kConst)
+    (declConst
+      (identifier)
+      (defaultValue
+        (kEq)
+        (literalString)))))
+
+================================================================================
+Unleashed: triple-quote string
+================================================================================
+
+const s = '''Hello
+World''';
+
+---
+
+(root
+  (declConsts
+    (kConst)
+    (declConst
+      (identifier)
+      (defaultValue
+        (kEq)
+        (literalString)))))
+
+================================================================================
+Unleashed: interpolated string
+================================================================================
+
+const s = $'Hello {name}';
+
+---
+
+(root
+  (declConsts
+    (kConst)
+    (declConst
+      (identifier)
+      (defaultValue
+        (kEq)
+        (literalString
+          (literalInterpolatedString
+            (identifier)))))))
+
+================================================================================
+Unleashed: interpolated string with format specifier
+================================================================================
+
+const s = $'Value: {x:8}';
+
+---
+
+(root
+  (declConsts
+    (kConst)
+    (declConst
+      (identifier)
+      (defaultValue
+        (kEq)
+        (literalString
+          (literalInterpolatedString
+            (identifier)
+            (literalNumber)))))))
+
+================================================================================
+Unleashed: context-sensitive keywords as identifiers
+================================================================================
+
+const step = 1;
+const otherwise = 2;
+const lock = 3;
+const match = 4;
+const union = 5;
+
+---
+
+(root
+  (declConsts
+    (kConst)
+    (declConst
+      (identifier)
+      (defaultValue
+        (kEq)
+        (literalNumber))))
+  (declConsts
+    (kConst)
+    (declConst
+      (identifier)
+      (defaultValue
+        (kEq)
+        (literalNumber))))
+  (declConsts
+    (kConst)
+    (declConst
+      (identifier)
+      (defaultValue
+        (kEq)
+        (literalNumber))))
+  (declConsts
+    (kConst)
+    (declConst
+      (identifier)
+      (defaultValue
+        (kEq)
+        (literalNumber))))
+  (declConsts
+    (kConst)
+    (declConst
+      (identifier)
+      (defaultValue
+        (kEq)
+        (literalNumber)))))
+
+================================================================================
+Unleashed: compound assignment operators
+================================================================================
+
+procedure Main;
+begin
+  x div= 2;
+  y mod= 3;
+  z shl= 1;
+  w shr= 2;
+end;
+
+---
+
+(root
+  (defProc
+    (declProc
+      (kProcedure)
+      (identifier))
+    (block
+      (kBegin)
+      (assignment
+        (identifier)
+        (kAssignDivInt)
+        (literalNumber))
+      (assignment
+        (identifier)
+        (kAssignMod)
+        (literalNumber))
+      (assignment
+        (identifier)
+        (kAssignShl)
+        (literalNumber))
+      (assignment
+        (identifier)
+        (kAssignShr)
+        (literalNumber))
+      (kEnd))))
+
+================================================================================
+Unleashed: match statement
+================================================================================
+
+procedure Main;
+begin
+  match x of
+    1: writeln('one');
+    2..10: writeln('range');
+    1, 2, 3: writeln('multi');
+    _: writeln('wildcard');
+    otherwise: writeln('other');
+  else
+    writeln('none');
+  end;
+end;
+
+---
+
+(root
+  (defProc
+    (declProc
+      (kProcedure)
+      (identifier))
+    (block
+      (kBegin)
+      (match
+        (kMatch)
+        (identifier)
+        (kOf)
+        (matchCase
+          (matchPattern
+            (literalNumber))
+          (statement
+            (exprCall
+              (identifier)
+              (exprArgs
+                (literalString)))))
+        (matchCase
+          (matchPattern
+            (range
+              (literalNumber)
+              (literalNumber)))
+          (statement
+            (exprCall
+              (identifier)
+              (exprArgs
+                (literalString)))))
+        (matchCase
+          (matchPattern
+            (literalNumber)
+            (literalNumber)
+            (literalNumber))
+          (statement
+            (exprCall
+              (identifier)
+              (exprArgs
+                (literalString)))))
+        (matchCase
+          (matchPattern
+            (kWildcard))
+          (statement
+            (exprCall
+              (identifier)
+              (exprArgs
+                (literalString)))))
+        (matchCase
+          (matchPattern
+            (kOtherwise))
+          (statement
+            (exprCall
+              (identifier)
+              (exprArgs
+                (literalString)))))
+        (kElse)
+        (statement
+          (exprCall
+            (identifier)
+            (exprArgs
+              (literalString))))
+        (kEnd))
+      (kEnd))))
+
+================================================================================
+Unleashed: match statement with catch-all patterns
+================================================================================
+
+procedure Main;
+begin
+  match x of
+    1: y := 1;
+    otherwise: y := 0;
+  end;
+end;
+
+---
+
+(root
+  (defProc
+    (declProc
+      (kProcedure)
+      (identifier))
+    (block
+      (kBegin)
+      (match
+        (kMatch)
+        (identifier)
+        (kOf)
+        (matchCase
+          (matchPattern
+            (literalNumber))
+          (assignment
+            (identifier)
+            (kAssign)
+            (literalNumber)))
+        (matchCase
+          (matchPattern
+            (kOtherwise))
+          (assignment
+            (identifier)
+            (kAssign)
+            (literalNumber)))
+        (kEnd))
+      (kEnd))))
+
+================================================================================
+Unleashed: lock and trylock statements
+================================================================================
+
+procedure Main;
+begin
+  lock obj do
+    counter := counter + 1;
+  trylock obj do
+    counter := counter + 1
+  else
+    timedOut := true;
+end;
+
+---
+
+(root
+  (defProc
+    (declProc
+      (kProcedure)
+      (identifier))
+    (block
+      (kBegin)
+      (lock
+        (kLock)
+        (identifier)
+        (kDo)
+        (assignment
+          (identifier)
+          (kAssign)
+          (exprBinary
+            (identifier)
+            (kAdd)
+            (literalNumber))))
+      (lock
+        (kTrylock)
+        (identifier)
+        (kDo)
+        (assignment
+          (identifier)
+          (kAssign)
+          (exprBinary
+            (identifier)
+            (kAdd)
+            (literalNumber)))
+        (kElse)
+        (assignment
+          (identifier)
+          (kAssign)
+          (kTrue)))
+      (kEnd))))
+
+================================================================================
+Unleashed: lock statement with block body
+================================================================================
+
+procedure Main;
+begin
+  lock obj do
+  begin
+    Enter(obj);
+    counter := counter + 1;
+  end;
+end;
+
+---
+
+(root
+  (defProc
+    (declProc
+      (kProcedure)
+      (identifier))
+    (block
+      (kBegin)
+      (lock
+        (kLock)
+        (identifier)
+        (kDo)
+        (block
+          (kBegin)
+          (statement
+            (exprCall
+              (identifier)
+              (exprArgs
+                (identifier))))
+          (assignment
+            (identifier)
+            (kAssign)
+            (exprBinary
+              (identifier)
+              (kAdd)
+              (literalNumber)))
+          (kEnd)))
+      (kEnd))))
+
+================================================================================
+Unleashed: await as unary operator
+================================================================================
+
+procedure Main;
+begin
+  x := await Fetch(url);
+end;
+
+---
+
+(root
+  (defProc
+    (declProc
+      (kProcedure)
+      (identifier))
+    (block
+      (kBegin)
+      (assignment
+        (identifier)
+        (kAssign)
+        (exprUnary
+          (kAwait)
+          (exprCall
+            (identifier)
+            (exprArgs
+              (identifier)))))
+      (kEnd))))
+
+================================================================================
+Unleashed: async and sync blocks
+================================================================================
+
+procedure Main;
+begin
+  async begin
+    Work;
+  end;
+  sync begin
+    DoSync;
+  end;
+end;
+
+---
+
+(root
+  (defProc
+    (declProc
+      (kProcedure)
+      (identifier))
+    (block
+      (kBegin)
+      (asyncBlock
+        (kAsync)
+        (block
+          (kBegin)
+          (statement
+            (identifier))
+          (kEnd)))
+      (syncBlock
+        (kSync)
+        (block
+          (kBegin)
+          (statement
+            (identifier))
+          (kEnd)))
+      (kEnd))))
+
+================================================================================
+Unleashed: defer statement
+================================================================================
+
+procedure Main;
+begin
+  defer Free(p);
+end;
+
+---
+
+(root
+  (defProc
+    (declProc
+      (kProcedure)
+      (identifier))
+    (block
+      (kBegin)
+      (defer
+        (kDefer)
+        (statement
+          (exprCall
+            (identifier)
+            (exprArgs
+              (identifier)))))
+      (kEnd))))
+
+================================================================================
+Unleashed: leave statement
+================================================================================
+
+procedure Main;
+begin
+  while true do
+  begin
+    leave;
+    leave x;
+  end;
+end;
+
+---
+
+(root
+  (defProc
+    (declProc
+      (kProcedure)
+      (identifier))
+    (block
+      (kBegin)
+      (while
+        (kWhile)
+        (kTrue)
+        (kDo)
+        (block
+          (kBegin)
+          (leave
+            (kLeave))
+          (leave
+            (kLeave)
+            (identifier))
+          (kEnd)))
+      (kEnd))))
+
+================================================================================
+Unleashed: for loop with parallel, step and chunk
+================================================================================
+
+procedure Main;
+begin
+  for parallel var i := 1 to 10 do
+    writeln(i);
+  for parallel default var i := lo to hi step 2 chunk 4 do
+    writeln(i);
+  for i := 10 downto 1 step 2 do
+    writeln(i);
+end;
+
+---
+
+(root
+  (defProc
+    (declProc
+      (kProcedure)
+      (identifier))
+    (block
+      (kBegin)
+      (for
+        (kFor)
+        (kParallel)
+        (assignment
+          (varAssignDef
+            (kVar)
+            (identifier))
+          (kAssign)
+          (literalNumber))
+        (kTo)
+        (literalNumber)
+        (kDo)
+        (statement
+          (exprCall
+            (identifier)
+            (exprArgs
+              (identifier)))))
+      (for
+        (kFor)
+        (kParallel)
+        (kDefault)
+        (kVar)
+        (assignment
+          (identifier)
+          (kAssign)
+          (identifier))
+        (kTo)
+        (identifier)
+        (kStep)
+        (literalNumber)
+        (kChunk)
+        (literalNumber)
+        (kDo)
+        (statement
+          (exprCall
+            (identifier)
+            (exprArgs
+              (identifier)))))
+      (for
+        (kFor)
+        (assignment
+          (identifier)
+          (kAssign)
+          (literalNumber))
+        (kDownto)
+        (literalNumber)
+        (kStep)
+        (literalNumber)
+        (kDo)
+        (statement
+          (exprCall
+            (identifier)
+            (exprArgs
+              (identifier)))))
+      (kEnd))))
+
+================================================================================
+Unleashed: if as expression
+================================================================================
+
+procedure Main;
+begin
+  x := if c then 1 else 2;
+end;
+
+---
+
+(root
+  (defProc
+    (declProc
+      (kProcedure)
+      (identifier))
+    (block
+      (kBegin)
+      (assignment
+        (identifier)
+        (kAssign)
+        (exprIf
+          (kIf)
+          (identifier)
+          (kThen)
+          (literalNumber)
+          (kElse)
+          (literalNumber)))
+      (kEnd))))
+
+================================================================================
+Unleashed: match as expression
+================================================================================
+
+procedure Main;
+begin
+  x := match y of
+    1: 10;
+    otherwise: 0;
+  end;
+end;
+
+---
+
+(root
+  (defProc
+    (declProc
+      (kProcedure)
+      (identifier))
+    (block
+      (kBegin)
+      (assignment
+        (identifier)
+        (kAssign)
+        (exprMatch
+          (kMatch)
+          (identifier)
+          (kOf)
+          (matchPattern
+            (literalNumber))
+          (literalNumber)
+          (matchPattern
+            (kOtherwise))
+          (literalNumber)
+          (kEnd)))
+      (kEnd))))
+
+================================================================================
+Unleashed: keywords usable as identifiers after Phase 2 keywords
+================================================================================
+
+procedure Main;
+begin
+  defer leave;
+  match step of
+    1: x := 1;
+  end;
+end;
+
+---
+
+(root
+  (defProc
+    (declProc
+      (kProcedure)
+      (identifier))
+    (block
+      (kBegin)
+      (defer
+        (kDefer)
+        (leave
+          (kLeave)))
+      (match
+        (kMatch)
+        (identifier)
+        (kOf)
+        (matchCase
+          (matchPattern
+            (literalNumber))
+          (assignment
+            (identifier)
+            (kAssign)
+            (literalNumber)))
+        (kEnd))
+      (kEnd))))
+
+================================================================================
+Unleashed: inline var with type and initializer
+================================================================================
+
+procedure Main;
+begin
+  var y: integer := 42;
+  var z := 1;
+end;
+
+---
+
+(root
+  (defProc
+    (declProc
+      (kProcedure)
+      (identifier))
+    (block
+      (kBegin)
+      (assignment
+        (varAssignDef
+          (kVar)
+          (identifier)
+          (typeref
+            (identifier)))
+        (kAssign)
+        (literalNumber))
+      (assignment
+        (varAssignDef
+          (kVar)
+          (identifier))
+        (kAssign)
+        (literalNumber))
+      (kEnd))))
+
+================================================================================
+Unleashed: multi-variable single initializer
+================================================================================
+
+var
+  a, b, c: integer = 42;
+
+---
+
+(root
+  (declVars
+    (kVar)
+    (declVar
+      (identifier)
+      (identifier)
+      (identifier)
+      (type
+        (typeref
+          (identifier)))
+      (defaultValue
+        (kEq)
+        (literalNumber)))))
+
+================================================================================
+Unleashed: inline static and threadstatic variables
+================================================================================
+
+procedure Main;
+begin
+  static cached := LoadConfig;
+  static hits: integer := 0;
+  threadstatic t := 1;
+  tstatic u: integer := 2;
+end;
+
+---
+
+(root
+  (defProc
+    (declProc
+      (kProcedure)
+      (identifier))
+    (block
+      (kBegin)
+      (staticDef
+        (kStatic)
+        (identifier)
+        (kAssign)
+        (identifier))
+      (staticDef
+        (kStatic)
+        (identifier)
+        (typeref
+          (identifier))
+        (kAssign)
+        (literalNumber))
+      (staticDef
+        (kThreadstatic)
+        (identifier)
+        (kAssign)
+        (literalNumber))
+      (staticDef
+        (kTstatic)
+        (identifier)
+        (typeref
+          (identifier))
+        (kAssign)
+        (literalNumber))
+      (kEnd))))
+
+================================================================================
+Unleashed: static and threadstatic declaration sections
+================================================================================
+
+procedure bumper;
+static
+  cnt: integer = 0;
+  s: string;
+  greet := 'hello';
+threadstatic
+  next: integer = 1000;
+begin
+end;
+
+---
+
+(root
+  (defProc
+    (declProc
+      (kProcedure)
+      (identifier))
+    (declStatics
+      (kStatic)
+      (declStaticVar
+        (identifier)
+        (type
+          (typeref
+            (identifier)))
+        (kEq)
+        (literalNumber))
+      (declStaticVar
+        (identifier)
+        (type
+          (declString
+            (kString))))
+      (declStaticVar
+        (identifier)
+        (kAssign)
+        (literalString)))
+    (declStatics
+      (kThreadstatic)
+      (declStaticVar
+        (identifier)
+        (type
+          (typeref
+            (identifier)))
+        (kEq)
+        (literalNumber)))
+    (block
+      (kBegin)
+      (kEnd))))
+
+================================================================================
+Unleashed: zeroinit procedure modifier
+================================================================================
+
+procedure foo; zeroinit;
+begin
+end;
+
+---
+
+(root
+  (defProc
+    (declProc
+      (kProcedure)
+      (identifier)
+      (procAttribute
+        (kZeroinit)))
+    (block
+      (kBegin)
+      (kEnd))))
+
+================================================================================
+Unleashed: out-variable shorthand and discard argument
+================================================================================
+
+procedure Main;
+begin
+  TryParse('42', var n);
+  SplitName(full, var fn, var ln);
+  grab(var m: integer := 123);
+  Pos2('x', s, _);
+end;
+
+---
+
+(root
+  (defProc
+    (declProc
+      (kProcedure)
+      (identifier))
+    (block
+      (kBegin)
+      (statement
+        (exprCall
+          (identifier)
+          (exprArgs
+            (literalString)
+            (outVarArg
+              (kVar)
+              (identifier)))))
+      (statement
+        (exprCall
+          (identifier)
+          (exprArgs
+            (identifier)
+            (outVarArg
+              (kVar)
+              (identifier))
+            (outVarArg
+              (kVar)
+              (identifier)))))
+      (statement
+        (exprCall
+          (identifier)
+          (exprArgs
+            (outVarArg
+              (kVar)
+              (identifier)
+              (typeref
+                (identifier))
+              (kAssign)
+              (literalNumber)))))
+      (statement
+        (exprCall
+          (identifier)
+          (exprArgs
+            (literalString)
+            (identifier)
+            (discardArg
+              (kWildcard)))))
+      (kEnd))))
+
+================================================================================
+Unleashed: tuple types
+================================================================================
+
+var
+  pt: (x, y: integer);
+  mixed: (a, b: integer; s: string; f: double);
+
+type
+  TPair = record
+    id: integer;
+    coords: (x, y: integer);
+  end;
+
+---
+
+(root
+  (declVars
+    (kVar)
+    (declVar
+      (identifier)
+      (type
+        (declTuple
+          (tupleTypeGroup
+            (identifier)
+            (identifier)
+            (typeref
+              (identifier))))))
+    (declVar
+      (identifier)
+      (type
+        (declTuple
+          (tupleTypeGroup
+            (identifier)
+            (identifier)
+            (typeref
+              (identifier)))
+          (tupleTypeGroup
+            (identifier)
+            (typeref
+              (identifier)))
+          (tupleTypeGroup
+            (identifier)
+            (typeref
+              (identifier)))))))
+  (declTypes
+    (kType)
+    (declType
+      (identifier)
+      (kEq)
+      (declClass
+        (kRecord)
+        (declField
+          (identifier)
+          (type
+            (typeref
+              (identifier))))
+        (declField
+          (identifier)
+          (type
+            (declTuple
+              (tupleTypeGroup
+                (identifier)
+                (identifier)
+                (typeref
+                  (identifier))))))
+        (kEnd)))))
+
+================================================================================
+Unleashed: positional tuple type parses as enum of identifiers
+================================================================================
+
+var
+  p: (integer, string);
+
+---
+
+(root
+  (declVars
+    (kVar)
+    (declVar
+      (identifier)
+      (type
+        (declEnum
+          (declEnumValue
+            (identifier))
+          (declEnumValue
+            (identifier)))))))
+
+================================================================================
+Unleashed: tuple literals
+================================================================================
+
+procedure Main;
+begin
+  x := (10, 20);
+  r := (a: 1, b: 2);
+  if (1, 2) = (1, 2) then exit;
+  pairs := [(1, 2), (3, 4)];
+end;
+
+---
+
+(root
+  (defProc
+    (declProc
+      (kProcedure)
+      (identifier))
+    (block
+      (kBegin)
+      (assignment
+        (identifier)
+        (kAssign)
+        (tupleLiteral
+          (tupleLiteralField
+            (literalNumber))
+          (tupleLiteralField
+            (literalNumber))))
+      (assignment
+        (identifier)
+        (kAssign)
+        (tupleLiteral
+          (tupleLiteralField
+            (identifier)
+            (literalNumber))
+          (tupleLiteralField
+            (identifier)
+            (literalNumber))))
+      (if
+        (kIf)
+        (exprBinary
+          (tupleLiteral
+            (tupleLiteralField
+              (literalNumber))
+            (tupleLiteralField
+              (literalNumber)))
+          (kEq)
+          (tupleLiteral
+            (tupleLiteralField
+              (literalNumber))
+            (tupleLiteralField
+              (literalNumber))))
+        (kThen)
+        (statement
+          (identifier)))
+      (assignment
+        (identifier)
+        (kAssign)
+        (exprBrackets
+          (tupleLiteral
+            (tupleLiteralField
+              (literalNumber))
+            (tupleLiteralField
+              (literalNumber)))
+          (tupleLiteral
+            (tupleLiteralField
+              (literalNumber))
+            (tupleLiteralField
+              (literalNumber)))))
+      (kEnd))))
+
+================================================================================
+Unleashed: tuple destructuring
+================================================================================
+
+procedure Main;
+begin
+  var (lo, hi) := MinMax(data);
+  (x, y) := (y, x);
+  exit(q, r);
+end;
+
+---
+
+(root
+  (defProc
+    (declProc
+      (kProcedure)
+      (identifier))
+    (block
+      (kBegin)
+      (assignment
+        (varAssignDef
+          (kVar)
+          (tupleNames
+            (identifier)
+            (identifier)))
+        (kAssign)
+        (exprCall
+          (identifier)
+          (exprArgs
+            (identifier))))
+      (assignment
+        (tupleNames
+          (identifier)
+          (identifier))
+        (kAssign)
+        (tupleLiteral
+          (tupleLiteralField
+            (identifier))
+          (tupleLiteralField
+            (identifier))))
+      (statement
+        (exprCall
+          (identifier)
+          (exprArgs
+            (identifier)
+            (identifier))))
+      (kEnd))))
+
+================================================================================
+Unleashed: for-in unpacking
+================================================================================
+
+procedure Main;
+begin
+  for var (key, value) in dict do
+    writeln(key, '=', value);
+  for var v in items do
+    writeln(v);
+  for (a, b) in pairs do
+    writeln(a);
+end;
+
+---
+
+(root
+  (defProc
+    (declProc
+      (kProcedure)
+      (identifier))
+    (block
+      (kBegin)
+      (foreach
+        (kFor)
+        (kVar)
+        (tupleNames
+          (identifier)
+          (identifier))
+        (kIn)
+        (identifier)
+        (kDo)
+        (statement
+          (exprCall
+            (identifier)
+            (exprArgs
+              (identifier)
+              (literalString)
+              (identifier)))))
+      (foreach
+        (kFor)
+        (kVar)
+        (identifier)
+        (kIn)
+        (identifier)
+        (kDo)
+        (statement
+          (exprCall
+            (identifier)
+            (exprArgs
+              (identifier)))))
+      (foreach
+        (kFor)
+        (tupleNames
+          (identifier)
+          (identifier))
+        (kIn)
+        (identifier)
+        (kDo)
+        (statement
+          (exprCall
+            (identifier)
+            (exprArgs
+              (identifier)))))
+      (kEnd))))
+
+================================================================================
+Unleashed: composable records
+================================================================================
+
+type
+  TPixel = record
+    x, y: integer;
+    embed TPoint;
+    color: longword;
+  end;
+
+  TUnion = record
+    a: integer;
+    union size 1
+      raw: array[0..3] of byte;
+      record lo, hi: longword; end;
+      embed TBar;
+    end;
+    d: integer;
+  end;
+
+  TBits = bitpacked record of Byte
+    f1: 1;
+    f2: 2;
+    pad 5;
+  end;
+
+---
+
+(root
+  (declTypes
+    (kType)
+    (declType
+      (identifier)
+      (kEq)
+      (declClass
+        (kRecord)
+        (declField
+          (identifier)
+          (identifier)
+          (type
+            (typeref
+              (identifier))))
+        (declEmbed
+          (kEmbed)
+          (typeref
+            (identifier)))
+        (declField
+          (identifier)
+          (type
+            (typeref
+              (identifier))))
+        (kEnd)))
+    (declType
+      (identifier)
+      (kEq)
+      (declClass
+        (kRecord)
+        (declField
+          (identifier)
+          (type
+            (typeref
+              (identifier))))
+        (declUnion
+          (kUnion)
+          (unionModifier
+            (kSize)
+            (literalNumber))
+          (declField
+            (identifier)
+            (type
+              (declArray
+                (kArray)
+                (range
+                  (literalNumber)
+                  (literalNumber))
+                (kOf)
+                (type
+                  (typeref
+                    (identifier))))))
+          (declAnonRecord
+            (kRecord)
+            (declField
+              (identifier)
+              (identifier)
+              (type
+                (typeref
+                  (identifier))))
+            (kEnd))
+          (declEmbed
+            (kEmbed)
+            (typeref
+              (identifier)))
+          (kEnd))
+        (declField
+          (identifier)
+          (type
+            (typeref
+              (identifier))))
+        (kEnd)))
+    (declType
+      (identifier)
+      (kEq)
+      (declClass
+        (kBitpacked)
+        (kRecord)
+        (kOf)
+        (typeref
+          (identifier))
+        (declBitfield
+          (identifier)
+          (literalNumber))
+        (declBitfield
+          (identifier)
+          (literalNumber))
+        (declPad
+          (kPad)
+          (literalNumber))
+        (kEnd)))))
+
+================================================================================
+Unleashed: contextual keywords as record field names
+================================================================================
+
+type
+  TRec = record
+    embed: integer;
+    union: byte;
+    pad: word;
+  end;
+
+---
+
+(root
+  (declTypes
+    (kType)
+    (declType
+      (identifier)
+      (kEq)
+      (declClass
+        (kRecord)
+        (declField
+          (identifier)
+          (type
+            (typeref
+              (identifier))))
+        (declField
+          (identifier)
+          (type
+            (typeref
+              (identifier))))
+        (declField
+          (identifier)
+          (type
+            (typeref
+              (identifier))))
+        (kEnd)))))
+
+================================================================================
+Unleashed: auto-properties
+================================================================================
+
+type
+  TPerson = class
+    property name: string;
+    property id: integer;
+  end;
+
+---
+
+(root
+  (declTypes
+    (kType)
+    (declType
+      (identifier)
+      (kEq)
+      (declClass
+        (kClass)
+        (declProp
+          (kProperty)
+          (identifier)
+          (type
+            (declString
+              (kString))))
+        (declProp
+          (kProperty)
+          (identifier)
+          (type
+            (typeref
+              (identifier))))
+        (kEnd)))))
+
+================================================================================
+Unleashed: Type(expr) intrinsic in type positions
+================================================================================
+
+var
+  x: integer;
+  y: Type(x);
+  arr: array of Type(x);
+  p: ^Type(x);
+
+---
+
+(root
+  (declVars
+    (kVar)
+    (declVar
+      (identifier)
+      (type
+        (typeref
+          (identifier))))
+    (declVar
+      (identifier)
+      (type
+        (typeref
+          (typerefTypeOf
+            (kType)
+            (identifier)))))
+    (declVar
+      (identifier)
+      (type
+        (declArray
+          (kArray)
+          (kOf)
+          (type
+            (typeref
+              (typerefTypeOf
+                (kType)
+                (identifier)))))))
+    (declVar
+      (identifier)
+      (type
+        (typeref
+          (typerefPtr
+            (kHat)
+            (typerefTypeOf
+              (kType)
+              (identifier))))))))
+
+================================================================================
+Unleashed: 128-bit integer types
+================================================================================
+
+var
+  big: Int128;
+  ubig: UInt128;
+
+---
+
+(root
+  (declVars
+    (kVar)
+    (declVar
+      (identifier)
+      (type
+        (typeref
+          (identifier))))
+    (declVar
+      (identifier)
+      (type
+        (typeref
+          (identifier))))))
+
+================================================================================
+Unleashed: C99 flexible array member
+================================================================================
+
+type
+  TMessage = packed record
+    code: integer;
+    len: integer;
+    data: array[] of byte;
+  end;
+
+---
+
+(root
+  (declTypes
+    (kType)
+    (declType
+      (identifier)
+      (kEq)
+      (declClass
+        (kPacked)
+        (kRecord)
+        (declField
+          (identifier)
+          (type
+            (typeref
+              (identifier))))
+        (declField
+          (identifier)
+          (type
+            (typeref
+              (identifier))))
+        (declField
+          (identifier)
+          (type
+            (declArray
+              (kArray)
+              (kOf)
+              (type
+                (typeref
+                  (identifier))))))
+        (kEnd)))))
+
+================================================================================
+Unleashed: mini unit smoke test ({$mode unleashed})
+================================================================================
+
+{$mode unleashed}
+unit Mini;
+
+interface
+
+type
+  TPoint = record
+    x, y: Integer;
+  end;
+
+  TShape = record
+    embed TPoint;
+    name: string;
+  end;
+
+procedure Work(items: array of Integer);
+
+implementation
+
+procedure Work(items: array of Integer);
+static
+  total: Int128 = 0;
+begin
+  for parallel default var i := Low(items) to High(items) step 1 chunk 4 do
+    total += items[i];
+
+  for (a, b) in pairs do
+    WriteLn(a);
+
+  var s := $'Count: {i}';
+  WriteLn(s);
+  defer
+    WriteLn('cleanup');
+end;
+
+initialization
+  Work(nil);
+
+end.
+
+---
+
+(root
+  (pp)
+  (unit
+    (kUnit)
+    (moduleName
+      (identifier))
+    (interface
+      (kInterface)
+      (declTypes
+        (kType)
+        (declType
+          (identifier)
+          (kEq)
+          (declClass
+            (kRecord)
+            (declField
+              (identifier)
+              (identifier)
+              (type
+                (typeref
+                  (identifier))))
+            (kEnd)))
+        (declType
+          (identifier)
+          (kEq)
+          (declClass
+            (kRecord)
+            (declEmbed
+              (kEmbed)
+              (typeref
+                (identifier)))
+            (declField
+              (identifier)
+              (type
+                (declString
+                  (kString))))
+            (kEnd))))
+      (declProc
+        (kProcedure)
+        (identifier)
+        (declArgs
+          (declArg
+            (identifier)
+            (type
+              (declArray
+                (kArray)
+                (kOf)
+                (type
+                  (typeref
+                    (identifier)))))))))
+    (implementation
+      (kImplementation)
+      (defProc
+        (declProc
+          (kProcedure)
+          (identifier)
+          (declArgs
+            (declArg
+              (identifier)
+              (type
+                (declArray
+                  (kArray)
+                  (kOf)
+                  (type
+                    (typeref
+                      (identifier))))))))
+        (declStatics
+          (kStatic)
+          (declStaticVar
+            (identifier)
+            (type
+              (typeref
+                (identifier)))
+            (kEq)
+            (literalNumber)))
+        (block
+          (kBegin)
+          (for
+            (kFor)
+            (kParallel)
+            (kDefault)
+            (kVar)
+            (assignment
+              (identifier)
+              (kAssign)
+              (exprCall
+                (identifier)
+                (exprArgs
+                  (identifier))))
+            (kTo)
+            (exprCall
+              (identifier)
+              (exprArgs
+                (identifier)))
+            (kStep)
+            (literalNumber)
+            (kChunk)
+            (literalNumber)
+            (kDo)
+            (assignment
+              (identifier)
+              (kAssignAdd)
+              (exprSubscript
+                (identifier)
+                (exprArgs
+                  (identifier)))))
+          (foreach
+            (kFor)
+            (tupleNames
+              (identifier)
+              (identifier))
+            (kIn)
+            (identifier)
+            (kDo)
+            (statement
+              (exprCall
+                (identifier)
+                (exprArgs
+                  (identifier)))))
+          (assignment
+            (varAssignDef
+              (kVar)
+              (identifier))
+            (kAssign)
+            (literalString
+              (literalInterpolatedString
+                (identifier))))
+          (statement
+            (exprCall
+              (identifier)
+              (exprArgs
+                (identifier))))
+          (defer
+            (kDefer)
+            (statement
+              (exprCall
+                (identifier)
+                (exprArgs
+                  (literalString)))))
+          (kEnd))))
+    (initialization
+      (kInitialization)
+      (statement
+        (exprCall
+          (identifier)
+          (exprArgs
+            (kNil)))))
+    (kEnd)
+    (kEndDot)))
