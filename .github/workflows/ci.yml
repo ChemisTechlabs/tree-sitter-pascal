@@ -18,15 +18,5 @@ jobs:
         uses: taiki-e/install-action@v2
         with:
           tool: just
-      - name: Lint queries for engine-divergent regexes
-        run: just lint-queries
-      - name: Lint grammar.js with oxlint
-        run: npx oxlint grammar.js
-      - name: Check grammar.js formatting with oxfmt
-        run: npx oxfmt --check grammar.js
-      - name: Check that src/ is up to date
-        run: |
-          npx tree-sitter generate
-          git diff --stat --exit-code -- src/
-      - run: npx tree-sitter test
-      - run: npx tree-sitter parse examples/* --quiet --time
+      - name: Run all checks (same `just check` recipe as the pre-push hook)
+        run: just check

@@ -46,7 +46,7 @@ The latest GitHub release must always mirror the latest `v*` tag and its CHANGEL
 
 ## Push Hooks
 
-`.githooks/pre-push` enforces the release steps above on every `v*` tag push: tag points at HEAD, CHANGELOG section and all manifests match the tag version, `src/` is in sync with `grammar.js` (same `npx tree-sitter generate` + `git diff --exit-code -- src/` check as CI), and `npx tree-sitter test` passes. Enable it once per clone with:
+`.githooks/pre-push` enforces the release steps above on every `v*` tag push: tag points at HEAD, CHANGELOG section and all manifests match the tag version, and `just check` passes (the exact recipe CI runs: query lint, oxlint/oxfmt, `tree-sitter generate` + `git diff --exit-code -- src/`, corpus tests, example parses — both sides call the same `just check` so they always match). Enable it once per clone with:
 
 ```bash
 git config core.hooksPath .githooks

@@ -95,6 +95,15 @@ test: lint-queries lint-grammar fmt-check-grammar
     tree-sitter test
     tree-sitter parse examples/* --quiet --time
 
+# All CI gates in one recipe, using the npm-pinned tree-sitter CLI.
+# .github/workflows/ci.yml and .githooks/pre-push both run `just check`
+# so the pipeline and the push hook can never drift apart.
+check: lint-queries lint-grammar fmt-check-grammar
+    npx tree-sitter generate
+    git diff --stat --exit-code -- src/
+    npx tree-sitter test
+    npx tree-sitter parse examples/* --quiet --time
+
 # Manual parse-rate benchmark over the default targets (examples, test/fixtures).
 # Not a CI gate. To benchmark other directories, call the script directly:
 #   ./test/bench/bench.sh <dir-or-files...>

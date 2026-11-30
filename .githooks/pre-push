@@ -50,13 +50,8 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     [ "$mv" = "$version" ] || fail "$f version is '$mv', expected '$version'"
   done
 
-  npx tree-sitter generate
-  if ! git diff --quiet -- src/; then
-    git checkout -- src/
-    fail "src/ is out of sync with grammar.js; run 'npx tree-sitter generate' and commit the result"
-  fi
-
-  npx tree-sitter test
+  # Same checks as CI: ci.yml and this hook both run `just check`.
+  just check || fail "CI checks failed; run 'just check' locally and commit the result"
 done
 
 exit 0
