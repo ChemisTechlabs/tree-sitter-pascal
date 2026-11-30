@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.13)
 
 project(tree-sitter-pascal
-        VERSION "0.13.0"
+        VERSION "0.13.1"
         DESCRIPTION "Tree-sitter grammar for Pascal"
         HOMEPAGE_URL "https://github.com/ChemisTechlabs/tree-sitter-pascal"
         LANGUAGES C)
