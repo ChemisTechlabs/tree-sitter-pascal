@@ -46,8 +46,7 @@ The latest GitHub release must always mirror the latest `v*` tag and its CHANGEL
 
 ## Push Hooks
 
-`.githooks/pre-push` enforces the release steps above on every `v*` tag push: tag points at HEAD, CHANGELOG section and all manifests match the tag version, and `just check` passes (the exact recipe CI runs: query lint, oxlint/oxfmt, `tree-sitter generate` + `git diff --exit-code -- src/`, corpus tests, example parses — both sides call the same `just check` so they always match). Enable it once per clone with:
+Release checks live in one place, `scripts/check-release.sh <tag>` (tag points at HEAD, CHANGELOG section and all manifests match the tag version, and `just check` passes — the exact recipe CI runs). It is invoked from both push paths so they always match:
 
-```bash
-git config core.hooksPath .githooks
-```
+- `git push` → `.githooks/pre-push` calls the script for every pushed `v*` tag. Enable once per clone: `git config core.hooksPath .githooks`
+- `jj git push` → jj does not run git hooks; use `just push [args...]`, which validates every not-yet-remote `v*` tag through the same script before delegating to `jj git push`.
