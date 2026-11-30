@@ -29,7 +29,7 @@ Editor and agent dot directories (`.zed/`, `.vscode/`, `.idea/`, `.vibe/`, `.aid
 
 ## Releases
 
-GitHub releases are derived from `CHANGELOG.md` (Keep a Changelog format) and the version tags. Never hand-write release notes.
+GitHub releases are derived from `CHANGELOG.md` (Keep a Changelog format) and the version tags. Never hand-write release notes. Keep each CHANGELOG item on a single line; do not wrap bullets across lines, since GitHub renders hard line breaks literally.
 
 1. Run `tree-sitter generate` and commit any resulting changes under `src/` (`parser.c`, `grammar.json`, `tree_sitter/`). CI fails if the committed parser is not in sync with `grammar.js`. Run `tree-sitter test` to confirm the grammar still passes its corpus.
 2. Move the `[Unreleased]` entries into a new `## [<version>] - <date>` section in `CHANGELOG.md`.
@@ -37,10 +37,10 @@ GitHub releases are derived from `CHANGELOG.md` (Keep a Changelog format) and th
 4. Commit and tag `v<version>` (e.g. `v0.13.0`). The tag must point at the release commit and match the new CHANGELOG section and the manifests' version.
 5. Push the tag to `origin`.
 6. Create the GitHub release for that tag with:
-   - Title: the CHANGELOG heading verbatim, e.g. `[0.13.0] - 2026-11-29`.
-   - Body: the content of that version's CHANGELOG section verbatim, excluding the
-     `## [<version>] - <date>` heading line (the release title already carries it):
-     `awk '/^## \[<version>\]/{f=1;next} /^## \[/{f=0} f' CHANGELOG.md`.
+   - Title: `v<version>`, e.g. `v0.13.0`.
+   - Body: the content of that version's CHANGELOG section verbatim, including the
+     `## [<version>] - <date>` heading:
+     `awk 'BEGIN{p="^## \[<version>\]"} $0 ~ p {f=1} /^## \[/ && $0 !~ p {f=0} f' CHANGELOG.md` (the end-rule guard keeps the opening heading itself in the body).
 
 The latest GitHub release must always mirror the latest `v*` tag and its CHANGELOG section.
 

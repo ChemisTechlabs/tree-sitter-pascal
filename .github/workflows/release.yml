@@ -34,6 +34,5 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VERSION: ${{ github.ref_name#v }}
         run: |
-          title=$(grep -m1 "^## \[$VERSION\] - " CHANGELOG.md | sed 's/^## //')
-          awk -v v="$VERSION" '$0 ~ "^## \\[" v "\\]" {f=1; next} /^## \[/{f=0} f' CHANGELOG.md > release-notes.md
-          gh release create "$GITHUB_REF_NAME" --title "$title" --notes-file release-notes.md --attach tree-sitter-pascal.wasm
+          awk -v v="$VERSION" 'BEGIN{p="^## \\[" v "\\]"} $0 ~ p {f=1} /^## \[/ && $0 !~ p {f=0} f' CHANGELOG.md > release-notes.md
+          gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file release-notes.md --attach tree-sitter-pascal.wasm
