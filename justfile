@@ -82,18 +82,20 @@ lint-queries:
     fi
     echo "lint-queries: OK — no engine-divergent regex constructs in queries/*.scm"
 
-# Lint grammar.js with oxlint (per AGENTS.md).
+# Lint grammar.js with oxlint (per AGENTS.md). Use npx so the npm-pinned
+# local install is used both locally and in CI (just recipes do not get
+# node_modules/.bin on PATH).
 lint-grammar:
-    oxlint grammar.js
+    npx oxlint grammar.js
 
 # Check grammar.js formatting with oxfmt (per AGENTS.md).
 fmt-check-grammar:
-    oxfmt --check grammar.js
+    npx oxfmt --check grammar.js
 
 # Run the tree-sitter corpus tests and parse the examples.
 test: lint-queries lint-grammar fmt-check-grammar
-    tree-sitter test
-    tree-sitter parse examples/* --quiet --time
+    npx tree-sitter test
+    npx tree-sitter parse examples/* --quiet --time
 
 # Regenerate parser and binding artifacts manually before a release.
 bindings:
