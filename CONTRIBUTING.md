@@ -6,7 +6,7 @@
 2. Regenerate the parser — `src/` is generated, never hand-edit it:
 
    ```sh
-   tree-sitter generate
+   just bindings   # scripts/generate-bindings.sh: tree-sitter generate (+ wasm build when emcc is available)
    ```
 
 3. Add corpus tests for new syntax in `test/corpus/*.txt` (one `===`
@@ -19,11 +19,15 @@
 
 ## Releasing (only for maintainers)
 
-1. Bump the version (propagates to all manifests):
+1. Regenerate bindings and bump the version (propagates to all manifests):
 
    ```sh
+   just bindings
    just bump patch   # or minor / major / x.y.z
    ```
+
+   Commit the regenerated `src/` together with the version bump; CI fails
+   if the committed parser is out of sync with `grammar.js`.
 
 2. Commit and tag (`v0.12.0` style).
 3. In `ChemisTechlabs/zed-pascal`: point `extension.toml`'s
