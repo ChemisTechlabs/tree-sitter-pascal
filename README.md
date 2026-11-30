@@ -1,7 +1,7 @@
 # Tree-Sitter Pascal
 
-Tree-sitter grammar for Pascal and its dialects: Object Pascal (Delphi) and
-Free Pascal (including PasCocoa). Scope: `source.pascal`.
+Tree-sitter grammar for Pascal and its dialects: Object Pascal (Delphi),
+Free Pascal (including PasCocoa) and Unleashed Pascal. Scope: `source.pascal`.
 
 This is an independent project maintained by
 [Chemis Techlabs](https://github.com/ChemisTechlabs), originally forked from
@@ -30,6 +30,7 @@ Dialect-specific syntax is controlled by the feature flags at the top of
 | `public_name` | FPC     | `public name '_FOO'` declaration hint                                                                                                             |
 | `objc`        | FPC     | PasCocoa: `objcclass`, `objcprotocol`, `objccategory`                                                                                             |
 | `use_pp`      | both    | `{$if}/{$else}/{$endif}` preprocessor wrapper                                                                                                     |
+| `unleashed`   | Unleashed | `{$mode unleashed}`: `match`, `lock`/`trylock`, `async`/`await`, `defer`, `leave`, `for parallel`, tuples, `embed`/`union` records, string interpolation, digit separators |
 
 ## Supported language features
 
@@ -41,6 +42,7 @@ Dialect-specific syntax is controlled by the feature flags at the top of
 - Inline assembler (but no highlighting)
 - Extended RTTI attributes
 - FPC PasCocoa extensions
+- Unleashed Pascal dialect (`{$mode unleashed}`)
 
 ## Tree-sitter features
 
