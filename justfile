@@ -101,17 +101,13 @@ test: lint-queries lint-grammar fmt-check-grammar
 bindings:
     ./scripts/generate-bindings.sh
 
-# Push with jj. jj git push does not run git hooks, so validate any v* tags
-# that are not yet on the remote through the same scripts/check-release.sh
-# the pre-commit pre-push hook uses. Usage: just push [jj git push args...]
+# Push with jj. jj git push does not run git hooks (jj-vcs/jj#405), so run
+# the pre-commit pre-push stage manually first; with no pushed refs on stdin
+# it validates every local v* tag not yet on the remote. Usage: just push [jj git push args...]
 push *ARGS:
     #!/usr/bin/env bash
     set -euo pipefail
-    for t in $(git tag -l 'v*'); do
-        if ! git ls-remote --exit-code origin "refs/tags/$t" >/dev/null 2>&1; then
-            ./scripts/check-release.sh "$t"
-        fi
-    done
+    pre-commit run check-release-tags --hook-stage pre-push < /dev/null
     jj git push {{ARGS}}
 
 # All CI gates in one recipe, using the npm-pinned tree-sitter CLI.
