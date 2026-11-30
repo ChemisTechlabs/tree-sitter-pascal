@@ -5,7 +5,25 @@ on:
     tags: ["v*"]
 
 jobs:
+  # CI does not run on tag pushes, so the release pipeline gates itself:
+  # wasm and release only start after the same `just check` CI runs passes.
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm install
+      - name: Install just
+        uses: taiki-e/install-action@v2
+        with:
+          tool: just
+      - name: Run all checks (same `just check` recipe as CI)
+        run: just check
+
   wasm:
+    needs: check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
