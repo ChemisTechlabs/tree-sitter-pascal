@@ -6,6 +6,8 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.13.1] - 2026-11-29
+
 ### Added
 
 - `.githooks/pre-push` enforcing the release steps on `v*` tag pushes (tag at HEAD, CHANGELOG and manifests match, `src/` in sync with `grammar.js`, corpus passes)
