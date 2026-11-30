@@ -31,7 +31,7 @@ Editor and agent dot directories (`.zed/`, `.vscode/`, `.idea/`, `.vibe/`, `.aid
 
 GitHub releases are derived from `CHANGELOG.md` (Keep a Changelog format) and the version tags. Never hand-write release notes. Keep each CHANGELOG item on a single line; do not wrap bullets across lines, since GitHub renders hard line breaks literally.
 
-1. Run `tree-sitter generate` and commit any resulting changes under `src/` (`parser.c`, `grammar.json`, `tree_sitter/`). CI fails if the committed parser is not in sync with `grammar.js`. Run `tree-sitter test` to confirm the grammar still passes its corpus.
+1. Run `just bindings` (or `scripts/generate-bindings.sh`) to regenerate the parser and wasm binding, and commit any resulting changes under `src/` (`parser.c`, `grammar.json`, `tree_sitter/`). CI fails if the committed parser is not in sync with `grammar.js`. `just check` covers the corpus tests and example parses.
 2. Move the `[Unreleased]` entries into a new `## [<version>] - <date>` section in `CHANGELOG.md`.
 3. Propagate the version with `just bump <version>` (updates `tree-sitter.json` and all other manifests; see `CONTRIBUTING.md`).
 4. Commit and tag `v<version>` (e.g. `v0.13.0`). The tag must point at the release commit and match the new CHANGELOG section and the manifests' version.
