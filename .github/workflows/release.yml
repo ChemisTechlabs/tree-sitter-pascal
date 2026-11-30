@@ -32,7 +32,7 @@ jobs:
       - name: Create GitHub release from CHANGELOG
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          VERSION: ${{ github.ref_name#v }}
         run: |
-          awk -v v="$VERSION" 'BEGIN{p="^## \\[" v "\\]"} $0 ~ p {f=1} /^## \[/ && $0 !~ p {f=0} f' CHANGELOG.md > release-notes.md
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="$version" 'BEGIN{p="^## \\[" v "\\]"} $0 ~ p {f=1} /^## \[/ && $0 !~ p {f=0} f' CHANGELOG.md > release-notes.md
           gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file release-notes.md --attach tree-sitter-pascal.wasm
