@@ -4,6 +4,9 @@
 	"description": "Tree sitter grammar for Pascal (Delphi, Freepascal)",
 	"repository": "https://github.com/ChemisTechlabs/tree-sitter-pascal",
 	"license": "BSD-3-Clause",
+	"engines": {
+		"node": ">=24"
+	},
 	"main": "bindings/node",
 	"types": "bindings/node",
 	"keywords": [
