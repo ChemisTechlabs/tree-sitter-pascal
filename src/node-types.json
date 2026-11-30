@@ -24,7 +24,19 @@
           "named": true
         },
         {
+          "type": "exprCase",
+          "named": true
+        },
+        {
           "type": "exprDot",
+          "named": true
+        },
+        {
+          "type": "exprIf",
+          "named": true
+        },
+        {
+          "type": "exprMatch",
           "named": true
         },
         {
@@ -81,6 +93,10 @@
         },
         {
           "type": "recInitializer",
+          "named": true
+        },
+        {
+          "type": "tupleLiteral",
           "named": true
         }
       ]
@@ -145,7 +161,19 @@
             "named": true
           },
           {
+            "type": "exprCase",
+            "named": true
+          },
+          {
             "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
             "named": true
           },
           {
@@ -198,6 +226,14 @@
           },
           {
             "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "tupleLiteral",
+            "named": true
+          },
+          {
+            "type": "tupleNames",
             "named": true
           },
           {
@@ -223,7 +259,23 @@
             "named": true
           },
           {
+            "type": "kAssignDivInt",
+            "named": true
+          },
+          {
+            "type": "kAssignMod",
+            "named": true
+          },
+          {
             "type": "kAssignMul",
+            "named": true
+          },
+          {
+            "type": "kAssignShl",
+            "named": true
+          },
+          {
+            "type": "kAssignShr",
             "named": true
           },
           {
@@ -249,7 +301,19 @@
             "named": true
           },
           {
+            "type": "exprCase",
+            "named": true
+          },
+          {
             "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
             "named": true
           },
           {
@@ -303,9 +367,127 @@
           {
             "type": "literalString",
             "named": true
+          },
+          {
+            "type": "tupleLiteral",
+            "named": true
           }
         ]
       }
+    }
+  },
+  {
+    "type": "asyncBlock",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "asm",
+            "named": true
+          },
+          {
+            "type": "assignment",
+            "named": true
+          },
+          {
+            "type": "asyncBlock",
+            "named": true
+          },
+          {
+            "type": "block",
+            "named": true
+          },
+          {
+            "type": "case",
+            "named": true
+          },
+          {
+            "type": "defer",
+            "named": true
+          },
+          {
+            "type": "for",
+            "named": true
+          },
+          {
+            "type": "foreach",
+            "named": true
+          },
+          {
+            "type": "goto",
+            "named": true
+          },
+          {
+            "type": "if",
+            "named": true
+          },
+          {
+            "type": "ifElse",
+            "named": true
+          },
+          {
+            "type": "leave",
+            "named": true
+          },
+          {
+            "type": "lock",
+            "named": true
+          },
+          {
+            "type": "match",
+            "named": true
+          },
+          {
+            "type": "raise",
+            "named": true
+          },
+          {
+            "type": "repeat",
+            "named": true
+          },
+          {
+            "type": "statement",
+            "named": true
+          },
+          {
+            "type": "staticDef",
+            "named": true
+          },
+          {
+            "type": "syncBlock",
+            "named": true
+          },
+          {
+            "type": "try",
+            "named": true
+          },
+          {
+            "type": "varDef",
+            "named": true
+          },
+          {
+            "type": "while",
+            "named": true
+          },
+          {
+            "type": "with",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "kAsync",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -325,11 +507,19 @@
           "named": true
         },
         {
+          "type": "asyncBlock",
+          "named": true
+        },
+        {
           "type": "block",
           "named": true
         },
         {
           "type": "case",
+          "named": true
+        },
+        {
+          "type": "defer",
           "named": true
         },
         {
@@ -365,6 +555,18 @@
           "named": true
         },
         {
+          "type": "leave",
+          "named": true
+        },
+        {
+          "type": "lock",
+          "named": true
+        },
+        {
+          "type": "match",
+          "named": true
+        },
+        {
           "type": "raise",
           "named": true
         },
@@ -374,6 +576,14 @@
         },
         {
           "type": "statement",
+          "named": true
+        },
+        {
+          "type": "staticDef",
+          "named": true
+        },
+        {
+          "type": "syncBlock",
           "named": true
         },
         {
@@ -412,11 +622,19 @@
           "named": true
         },
         {
+          "type": "asyncBlock",
+          "named": true
+        },
+        {
           "type": "block",
           "named": true
         },
         {
           "type": "case",
+          "named": true
+        },
+        {
+          "type": "defer",
           "named": true
         },
         {
@@ -452,6 +670,18 @@
           "named": true
         },
         {
+          "type": "leave",
+          "named": true
+        },
+        {
+          "type": "lock",
+          "named": true
+        },
+        {
+          "type": "match",
+          "named": true
+        },
+        {
           "type": "raise",
           "named": true
         },
@@ -461,6 +691,14 @@
         },
         {
           "type": "statement",
+          "named": true
+        },
+        {
+          "type": "staticDef",
+          "named": true
+        },
+        {
+          "type": "syncBlock",
           "named": true
         },
         {
@@ -499,6 +737,10 @@
           "named": true
         },
         {
+          "type": "asyncBlock",
+          "named": true
+        },
+        {
           "type": "block",
           "named": true
         },
@@ -508,6 +750,10 @@
         },
         {
           "type": "caseCase",
+          "named": true
+        },
+        {
+          "type": "defer",
           "named": true
         },
         {
@@ -523,7 +769,19 @@
           "named": true
         },
         {
+          "type": "exprCase",
+          "named": true
+        },
+        {
           "type": "exprDot",
+          "named": true
+        },
+        {
+          "type": "exprIf",
+          "named": true
+        },
+        {
+          "type": "exprMatch",
           "named": true
         },
         {
@@ -611,11 +869,23 @@
           "named": true
         },
         {
+          "type": "leave",
+          "named": true
+        },
+        {
           "type": "literalNumber",
           "named": true
         },
         {
           "type": "literalString",
+          "named": true
+        },
+        {
+          "type": "lock",
+          "named": true
+        },
+        {
+          "type": "match",
           "named": true
         },
         {
@@ -631,7 +901,19 @@
           "named": true
         },
         {
+          "type": "staticDef",
+          "named": true
+        },
+        {
+          "type": "syncBlock",
+          "named": true
+        },
+        {
           "type": "try",
+          "named": true
+        },
+        {
+          "type": "tupleLiteral",
           "named": true
         },
         {
@@ -670,11 +952,19 @@
             "named": true
           },
           {
+            "type": "asyncBlock",
+            "named": true
+          },
+          {
             "type": "block",
             "named": true
           },
           {
             "type": "case",
+            "named": true
+          },
+          {
+            "type": "defer",
             "named": true
           },
           {
@@ -698,6 +988,18 @@
             "named": true
           },
           {
+            "type": "leave",
+            "named": true
+          },
+          {
+            "type": "lock",
+            "named": true
+          },
+          {
+            "type": "match",
+            "named": true
+          },
+          {
             "type": "raise",
             "named": true
           },
@@ -707,6 +1009,14 @@
           },
           {
             "type": "statement",
+            "named": true
+          },
+          {
+            "type": "staticDef",
+            "named": true
+          },
+          {
+            "type": "syncBlock",
             "named": true
           },
           {
@@ -760,7 +1070,19 @@
           "named": true
         },
         {
+          "type": "exprCase",
+          "named": true
+        },
+        {
           "type": "exprDot",
+          "named": true
+        },
+        {
+          "type": "exprIf",
+          "named": true
+        },
+        {
+          "type": "exprMatch",
           "named": true
         },
         {
@@ -817,6 +1139,69 @@
         },
         {
           "type": "range",
+          "named": true
+        },
+        {
+          "type": "tupleLiteral",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "declAnonRecord",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "declAnonRecord",
+          "named": true
+        },
+        {
+          "type": "declBitfield",
+          "named": true
+        },
+        {
+          "type": "declEmbed",
+          "named": true
+        },
+        {
+          "type": "declField",
+          "named": true
+        },
+        {
+          "type": "declPad",
+          "named": true
+        },
+        {
+          "type": "declUnion",
+          "named": true
+        },
+        {
+          "type": "kBitpacked",
+          "named": true
+        },
+        {
+          "type": "kEnd",
+          "named": true
+        },
+        {
+          "type": "kOf",
+          "named": true
+        },
+        {
+          "type": "kPacked",
+          "named": true
+        },
+        {
+          "type": "kRecord",
+          "named": true
+        },
+        {
+          "type": "typeref",
           "named": true
         }
       ]
@@ -920,7 +1305,19 @@
           "named": true
         },
         {
+          "type": "exprCase",
+          "named": true
+        },
+        {
           "type": "exprDot",
+          "named": true
+        },
+        {
+          "type": "exprIf",
+          "named": true
+        },
+        {
+          "type": "exprMatch",
           "named": true
         },
         {
@@ -992,10 +1389,44 @@
           "named": true
         },
         {
+          "type": "tupleLiteral",
+          "named": true
+        },
+        {
           "type": "type",
           "named": true
         }
       ]
+    }
+  },
+  {
+    "type": "declBitfield",
+    "named": true,
+    "fields": {
+      "bits": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "literalNumber",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": ",",
+            "named": false
+          },
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
     }
   },
   {
@@ -1030,11 +1461,27 @@
       "required": true,
       "types": [
         {
+          "type": "declAnonRecord",
+          "named": true
+        },
+        {
+          "type": "declBitfield",
+          "named": true
+        },
+        {
           "type": "declConsts",
           "named": true
         },
         {
+          "type": "declEmbed",
+          "named": true
+        },
+        {
           "type": "declField",
+          "named": true
+        },
+        {
+          "type": "declPad",
           "named": true
         },
         {
@@ -1051,6 +1498,10 @@
         },
         {
           "type": "declTypes",
+          "named": true
+        },
+        {
+          "type": "declUnion",
           "named": true
         },
         {
@@ -1074,7 +1525,19 @@
           "named": true
         },
         {
+          "type": "exprCase",
+          "named": true
+        },
+        {
           "type": "exprDot",
+          "named": true
+        },
+        {
+          "type": "exprIf",
+          "named": true
+        },
+        {
+          "type": "exprMatch",
           "named": true
         },
         {
@@ -1103,6 +1566,10 @@
         },
         {
           "type": "kAbstract",
+          "named": true
+        },
+        {
+          "type": "kBitpacked",
           "named": true
         },
         {
@@ -1146,6 +1613,10 @@
           "named": true
         },
         {
+          "type": "kOf",
+          "named": true
+        },
+        {
           "type": "kPacked",
           "named": true
         },
@@ -1175,6 +1646,14 @@
         },
         {
           "type": "literalString",
+          "named": true
+        },
+        {
+          "type": "tupleLiteral",
+          "named": true
+        },
+        {
+          "type": "typeref",
           "named": true
         }
       ]
@@ -1268,6 +1747,32 @@
     }
   },
   {
+    "type": "declEmbed",
+    "named": true,
+    "fields": {
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "typeref",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "kEmbed",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "declEnum",
     "named": true,
     "fields": {},
@@ -1329,7 +1834,19 @@
           "named": true
         },
         {
+          "type": "exprCase",
+          "named": true
+        },
+        {
           "type": "exprDot",
+          "named": true
+        },
+        {
+          "type": "exprIf",
+          "named": true
+        },
+        {
+          "type": "exprMatch",
           "named": true
         },
         {
@@ -1398,6 +1915,10 @@
         },
         {
           "type": "literalString",
+          "named": true
+        },
+        {
+          "type": "tupleLiteral",
           "named": true
         }
       ]
@@ -1527,11 +2048,27 @@
       "required": true,
       "types": [
         {
+          "type": "declAnonRecord",
+          "named": true
+        },
+        {
+          "type": "declBitfield",
+          "named": true
+        },
+        {
           "type": "declConsts",
           "named": true
         },
         {
+          "type": "declEmbed",
+          "named": true
+        },
+        {
           "type": "declField",
+          "named": true
+        },
+        {
+          "type": "declPad",
           "named": true
         },
         {
@@ -1548,6 +2085,10 @@
         },
         {
           "type": "declTypes",
+          "named": true
+        },
+        {
+          "type": "declUnion",
           "named": true
         },
         {
@@ -1631,11 +2172,27 @@
       "required": true,
       "types": [
         {
+          "type": "declAnonRecord",
+          "named": true
+        },
+        {
+          "type": "declBitfield",
+          "named": true
+        },
+        {
           "type": "declConsts",
           "named": true
         },
         {
+          "type": "declEmbed",
+          "named": true
+        },
+        {
           "type": "declField",
+          "named": true
+        },
+        {
+          "type": "declPad",
           "named": true
         },
         {
@@ -1652,6 +2209,10 @@
         },
         {
           "type": "declTypes",
+          "named": true
+        },
+        {
+          "type": "declUnion",
           "named": true
         },
         {
@@ -1734,6 +2295,32 @@
         },
         {
           "type": "typeref",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "declPad",
+    "named": true,
+    "fields": {
+      "count": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "literalNumber",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "kPad",
           "named": true
         }
       ]
@@ -1972,7 +2559,19 @@
             "named": true
           },
           {
+            "type": "exprCase",
+            "named": true
+          },
+          {
             "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
             "named": true
           },
           {
@@ -2025,6 +2624,10 @@
           },
           {
             "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "tupleLiteral",
             "named": true
           }
         ]
@@ -2046,7 +2649,19 @@
             "named": true
           },
           {
+            "type": "exprCase",
+            "named": true
+          },
+          {
             "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
             "named": true
           },
           {
@@ -2099,6 +2714,10 @@
           },
           {
             "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "tupleLiteral",
             "named": true
           }
         ]
@@ -2134,7 +2753,19 @@
             "named": true
           },
           {
+            "type": "exprCase",
+            "named": true
+          },
+          {
             "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
             "named": true
           },
           {
@@ -2187,6 +2818,10 @@
           },
           {
             "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "tupleLiteral",
             "named": true
           }
         ]
@@ -2208,7 +2843,19 @@
             "named": true
           },
           {
+            "type": "exprCase",
+            "named": true
+          },
+          {
             "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
             "named": true
           },
           {
@@ -2261,6 +2908,10 @@
           },
           {
             "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "tupleLiteral",
             "named": true
           }
         ]
@@ -2302,7 +2953,19 @@
             "named": true
           },
           {
+            "type": "exprCase",
+            "named": true
+          },
+          {
             "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
             "named": true
           },
           {
@@ -2355,6 +3018,10 @@
           },
           {
             "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "tupleLiteral",
             "named": true
           }
         ]
@@ -2445,11 +3112,27 @@
       "required": true,
       "types": [
         {
+          "type": "declAnonRecord",
+          "named": true
+        },
+        {
+          "type": "declBitfield",
+          "named": true
+        },
+        {
           "type": "declConsts",
           "named": true
         },
         {
+          "type": "declEmbed",
+          "named": true
+        },
+        {
           "type": "declField",
+          "named": true
+        },
+        {
+          "type": "declPad",
           "named": true
         },
         {
@@ -2462,6 +3145,10 @@
         },
         {
           "type": "declTypes",
+          "named": true
+        },
+        {
+          "type": "declUnion",
           "named": true
         },
         {
@@ -2523,6 +3210,175 @@
     }
   },
   {
+    "type": "declStaticVar",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": ",",
+            "named": false
+          },
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "type",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "arrInitializer",
+            "named": true
+          },
+          {
+            "type": "exprBinary",
+            "named": true
+          },
+          {
+            "type": "exprBrackets",
+            "named": true
+          },
+          {
+            "type": "exprCall",
+            "named": true
+          },
+          {
+            "type": "exprCase",
+            "named": true
+          },
+          {
+            "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
+            "named": true
+          },
+          {
+            "type": "exprParens",
+            "named": true
+          },
+          {
+            "type": "exprSubscript",
+            "named": true
+          },
+          {
+            "type": "exprTpl",
+            "named": true
+          },
+          {
+            "type": "exprUnary",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "inherited",
+            "named": true
+          },
+          {
+            "type": "kFalse",
+            "named": true
+          },
+          {
+            "type": "kNil",
+            "named": true
+          },
+          {
+            "type": "kSpecialize",
+            "named": true
+          },
+          {
+            "type": "kTrue",
+            "named": true
+          },
+          {
+            "type": "lambda",
+            "named": true
+          },
+          {
+            "type": "literalNumber",
+            "named": true
+          },
+          {
+            "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "recInitializer",
+            "named": true
+          },
+          {
+            "type": "tupleLiteral",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": false,
+      "types": [
+        {
+          "type": "kAssign",
+          "named": true
+        },
+        {
+          "type": "kEq",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "declStatics",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "declStaticVar",
+          "named": true
+        },
+        {
+          "type": "kStatic",
+          "named": true
+        },
+        {
+          "type": "kThreadstatic",
+          "named": true
+        },
+        {
+          "type": "kTstatic",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "declString",
     "named": true,
     "fields": {},
@@ -2543,7 +3399,19 @@
           "named": true
         },
         {
+          "type": "exprCase",
+          "named": true
+        },
+        {
           "type": "exprDot",
+          "named": true
+        },
+        {
+          "type": "exprIf",
+          "named": true
+        },
+        {
+          "type": "exprMatch",
           "named": true
         },
         {
@@ -2600,6 +3468,25 @@
         },
         {
           "type": "literalString",
+          "named": true
+        },
+        {
+          "type": "tupleLiteral",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "declTuple",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "tupleTypeGroup",
           "named": true
         }
       ]
@@ -2707,6 +3594,53 @@
     }
   },
   {
+    "type": "declUnion",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "declAnonRecord",
+          "named": true
+        },
+        {
+          "type": "declBitfield",
+          "named": true
+        },
+        {
+          "type": "declEmbed",
+          "named": true
+        },
+        {
+          "type": "declField",
+          "named": true
+        },
+        {
+          "type": "declPad",
+          "named": true
+        },
+        {
+          "type": "declUnion",
+          "named": true
+        },
+        {
+          "type": "kEnd",
+          "named": true
+        },
+        {
+          "type": "kUnion",
+          "named": true
+        },
+        {
+          "type": "unionModifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "declUses",
     "named": true,
     "fields": {},
@@ -2795,7 +3729,19 @@
           "named": true
         },
         {
+          "type": "exprCase",
+          "named": true
+        },
+        {
           "type": "exprDot",
+          "named": true
+        },
+        {
+          "type": "exprIf",
+          "named": true
+        },
+        {
+          "type": "exprMatch",
           "named": true
         },
         {
@@ -2860,6 +3806,10 @@
         },
         {
           "type": "rttiAttributes",
+          "named": true
+        },
+        {
+          "type": "tupleLiteral",
           "named": true
         }
       ]
@@ -3016,6 +3966,10 @@
             "named": true
           },
           {
+            "type": "declStatics",
+            "named": true
+          },
+          {
             "type": "declTypes",
             "named": true
           },
@@ -3070,7 +4024,19 @@
           "named": true
         },
         {
+          "type": "exprCase",
+          "named": true
+        },
+        {
           "type": "exprDot",
+          "named": true
+        },
+        {
+          "type": "exprIf",
+          "named": true
+        },
+        {
+          "type": "exprMatch",
           "named": true
         },
         {
@@ -3132,6 +4098,139 @@
         {
           "type": "recInitializer",
           "named": true
+        },
+        {
+          "type": "tupleLiteral",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "defer",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "asm",
+            "named": true
+          },
+          {
+            "type": "assignment",
+            "named": true
+          },
+          {
+            "type": "asyncBlock",
+            "named": true
+          },
+          {
+            "type": "block",
+            "named": true
+          },
+          {
+            "type": "case",
+            "named": true
+          },
+          {
+            "type": "defer",
+            "named": true
+          },
+          {
+            "type": "for",
+            "named": true
+          },
+          {
+            "type": "foreach",
+            "named": true
+          },
+          {
+            "type": "goto",
+            "named": true
+          },
+          {
+            "type": "if",
+            "named": true
+          },
+          {
+            "type": "ifElse",
+            "named": true
+          },
+          {
+            "type": "leave",
+            "named": true
+          },
+          {
+            "type": "lock",
+            "named": true
+          },
+          {
+            "type": "match",
+            "named": true
+          },
+          {
+            "type": "raise",
+            "named": true
+          },
+          {
+            "type": "repeat",
+            "named": true
+          },
+          {
+            "type": "statement",
+            "named": true
+          },
+          {
+            "type": "staticDef",
+            "named": true
+          },
+          {
+            "type": "syncBlock",
+            "named": true
+          },
+          {
+            "type": "try",
+            "named": true
+          },
+          {
+            "type": "varDef",
+            "named": true
+          },
+          {
+            "type": "while",
+            "named": true
+          },
+          {
+            "type": "with",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "kDefer",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "discardArg",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "kWildcard",
+          "named": true
         }
       ]
     }
@@ -3153,11 +4252,19 @@
           "named": true
         },
         {
+          "type": "asyncBlock",
+          "named": true
+        },
+        {
           "type": "block",
           "named": true
         },
         {
           "type": "case",
+          "named": true
+        },
+        {
+          "type": "defer",
           "named": true
         },
         {
@@ -3185,6 +4292,18 @@
           "named": true
         },
         {
+          "type": "leave",
+          "named": true
+        },
+        {
+          "type": "lock",
+          "named": true
+        },
+        {
+          "type": "match",
+          "named": true
+        },
+        {
           "type": "raise",
           "named": true
         },
@@ -3194,6 +4313,14 @@
         },
         {
           "type": "statement",
+          "named": true
+        },
+        {
+          "type": "staticDef",
+          "named": true
+        },
+        {
+          "type": "syncBlock",
           "named": true
         },
         {
@@ -3236,11 +4363,19 @@
             "named": true
           },
           {
+            "type": "asyncBlock",
+            "named": true
+          },
+          {
             "type": "block",
             "named": true
           },
           {
             "type": "case",
+            "named": true
+          },
+          {
+            "type": "defer",
             "named": true
           },
           {
@@ -3264,6 +4399,18 @@
             "named": true
           },
           {
+            "type": "leave",
+            "named": true
+          },
+          {
+            "type": "lock",
+            "named": true
+          },
+          {
+            "type": "match",
+            "named": true
+          },
+          {
             "type": "raise",
             "named": true
           },
@@ -3273,6 +4420,14 @@
           },
           {
             "type": "statement",
+            "named": true
+          },
+          {
+            "type": "staticDef",
+            "named": true
+          },
+          {
+            "type": "syncBlock",
             "named": true
           },
           {
@@ -3342,6 +4497,10 @@
       "required": true,
       "types": [
         {
+          "type": "discardArg",
+          "named": true
+        },
+        {
           "type": "exprBinary",
           "named": true
         },
@@ -3354,7 +4513,19 @@
           "named": true
         },
         {
+          "type": "exprCase",
+          "named": true
+        },
+        {
           "type": "exprDot",
+          "named": true
+        },
+        {
+          "type": "exprIf",
+          "named": true
+        },
+        {
+          "type": "exprMatch",
           "named": true
         },
         {
@@ -3412,6 +4583,14 @@
         {
           "type": "literalString",
           "named": true
+        },
+        {
+          "type": "outVarArg",
+          "named": true
+        },
+        {
+          "type": "tupleLiteral",
+          "named": true
         }
       ]
     }
@@ -3437,7 +4616,19 @@
             "named": true
           },
           {
+            "type": "exprCase",
+            "named": true
+          },
+          {
             "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
             "named": true
           },
           {
@@ -3490,6 +4681,10 @@
           },
           {
             "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "tupleLiteral",
             "named": true
           }
         ]
@@ -3597,7 +4792,19 @@
             "named": true
           },
           {
+            "type": "exprCase",
+            "named": true
+          },
+          {
             "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
             "named": true
           },
           {
@@ -3651,6 +4858,10 @@
           {
             "type": "literalString",
             "named": true
+          },
+          {
+            "type": "tupleLiteral",
+            "named": true
           }
         ]
       }
@@ -3677,7 +4888,19 @@
           "named": true
         },
         {
+          "type": "exprCase",
+          "named": true
+        },
+        {
           "type": "exprDot",
+          "named": true
+        },
+        {
+          "type": "exprIf",
+          "named": true
+        },
+        {
+          "type": "exprMatch",
           "named": true
         },
         {
@@ -3735,6 +4958,10 @@
         {
           "type": "range",
           "named": true
+        },
+        {
+          "type": "tupleLiteral",
+          "named": true
         }
       ]
     }
@@ -3770,7 +4997,19 @@
             "named": true
           },
           {
+            "type": "exprCase",
+            "named": true
+          },
+          {
             "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
             "named": true
           },
           {
@@ -3824,9 +5063,315 @@
           {
             "type": "literalString",
             "named": true
+          },
+          {
+            "type": "tupleLiteral",
+            "named": true
           }
         ]
       }
+    }
+  },
+  {
+    "type": "exprCase",
+    "named": true,
+    "fields": {
+      "else": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "exprBinary",
+            "named": true
+          },
+          {
+            "type": "exprBrackets",
+            "named": true
+          },
+          {
+            "type": "exprCall",
+            "named": true
+          },
+          {
+            "type": "exprCase",
+            "named": true
+          },
+          {
+            "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
+            "named": true
+          },
+          {
+            "type": "exprParens",
+            "named": true
+          },
+          {
+            "type": "exprSubscript",
+            "named": true
+          },
+          {
+            "type": "exprTpl",
+            "named": true
+          },
+          {
+            "type": "exprUnary",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "inherited",
+            "named": true
+          },
+          {
+            "type": "kFalse",
+            "named": true
+          },
+          {
+            "type": "kNil",
+            "named": true
+          },
+          {
+            "type": "kSpecialize",
+            "named": true
+          },
+          {
+            "type": "kTrue",
+            "named": true
+          },
+          {
+            "type": "lambda",
+            "named": true
+          },
+          {
+            "type": "literalNumber",
+            "named": true
+          },
+          {
+            "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "tupleLiteral",
+            "named": true
+          }
+        ]
+      },
+      "subject": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "exprBinary",
+            "named": true
+          },
+          {
+            "type": "exprBrackets",
+            "named": true
+          },
+          {
+            "type": "exprCall",
+            "named": true
+          },
+          {
+            "type": "exprCase",
+            "named": true
+          },
+          {
+            "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
+            "named": true
+          },
+          {
+            "type": "exprParens",
+            "named": true
+          },
+          {
+            "type": "exprSubscript",
+            "named": true
+          },
+          {
+            "type": "exprTpl",
+            "named": true
+          },
+          {
+            "type": "exprUnary",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "inherited",
+            "named": true
+          },
+          {
+            "type": "kFalse",
+            "named": true
+          },
+          {
+            "type": "kNil",
+            "named": true
+          },
+          {
+            "type": "kSpecialize",
+            "named": true
+          },
+          {
+            "type": "kTrue",
+            "named": true
+          },
+          {
+            "type": "lambda",
+            "named": true
+          },
+          {
+            "type": "literalNumber",
+            "named": true
+          },
+          {
+            "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "tupleLiteral",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "exprBinary",
+            "named": true
+          },
+          {
+            "type": "exprBrackets",
+            "named": true
+          },
+          {
+            "type": "exprCall",
+            "named": true
+          },
+          {
+            "type": "exprCase",
+            "named": true
+          },
+          {
+            "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
+            "named": true
+          },
+          {
+            "type": "exprParens",
+            "named": true
+          },
+          {
+            "type": "exprSubscript",
+            "named": true
+          },
+          {
+            "type": "exprTpl",
+            "named": true
+          },
+          {
+            "type": "exprUnary",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "inherited",
+            "named": true
+          },
+          {
+            "type": "kFalse",
+            "named": true
+          },
+          {
+            "type": "kNil",
+            "named": true
+          },
+          {
+            "type": "kSpecialize",
+            "named": true
+          },
+          {
+            "type": "kTrue",
+            "named": true
+          },
+          {
+            "type": "lambda",
+            "named": true
+          },
+          {
+            "type": "literalNumber",
+            "named": true
+          },
+          {
+            "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "tupleLiteral",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "caseLabel",
+          "named": true
+        },
+        {
+          "type": "kCase",
+          "named": true
+        },
+        {
+          "type": "kElse",
+          "named": true
+        },
+        {
+          "type": "kEnd",
+          "named": true
+        },
+        {
+          "type": "kOf",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -3850,7 +5395,19 @@
             "named": true
           },
           {
+            "type": "exprCase",
+            "named": true
+          },
+          {
             "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
             "named": true
           },
           {
@@ -3903,6 +5460,10 @@
           },
           {
             "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "tupleLiteral",
             "named": true
           }
         ]
@@ -3934,7 +5495,19 @@
             "named": true
           },
           {
+            "type": "exprCase",
+            "named": true
+          },
+          {
             "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
             "named": true
           },
           {
@@ -3988,9 +5561,615 @@
           {
             "type": "literalString",
             "named": true
+          },
+          {
+            "type": "tupleLiteral",
+            "named": true
           }
         ]
       }
+    }
+  },
+  {
+    "type": "exprIf",
+    "named": true,
+    "fields": {
+      "condition": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "exprBinary",
+            "named": true
+          },
+          {
+            "type": "exprBrackets",
+            "named": true
+          },
+          {
+            "type": "exprCall",
+            "named": true
+          },
+          {
+            "type": "exprCase",
+            "named": true
+          },
+          {
+            "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
+            "named": true
+          },
+          {
+            "type": "exprParens",
+            "named": true
+          },
+          {
+            "type": "exprSubscript",
+            "named": true
+          },
+          {
+            "type": "exprTpl",
+            "named": true
+          },
+          {
+            "type": "exprUnary",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "inherited",
+            "named": true
+          },
+          {
+            "type": "kFalse",
+            "named": true
+          },
+          {
+            "type": "kNil",
+            "named": true
+          },
+          {
+            "type": "kSpecialize",
+            "named": true
+          },
+          {
+            "type": "kTrue",
+            "named": true
+          },
+          {
+            "type": "lambda",
+            "named": true
+          },
+          {
+            "type": "literalNumber",
+            "named": true
+          },
+          {
+            "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "tupleLiteral",
+            "named": true
+          }
+        ]
+      },
+      "else": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "exprBinary",
+            "named": true
+          },
+          {
+            "type": "exprBrackets",
+            "named": true
+          },
+          {
+            "type": "exprCall",
+            "named": true
+          },
+          {
+            "type": "exprCase",
+            "named": true
+          },
+          {
+            "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
+            "named": true
+          },
+          {
+            "type": "exprParens",
+            "named": true
+          },
+          {
+            "type": "exprSubscript",
+            "named": true
+          },
+          {
+            "type": "exprTpl",
+            "named": true
+          },
+          {
+            "type": "exprUnary",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "inherited",
+            "named": true
+          },
+          {
+            "type": "kFalse",
+            "named": true
+          },
+          {
+            "type": "kNil",
+            "named": true
+          },
+          {
+            "type": "kSpecialize",
+            "named": true
+          },
+          {
+            "type": "kTrue",
+            "named": true
+          },
+          {
+            "type": "lambda",
+            "named": true
+          },
+          {
+            "type": "literalNumber",
+            "named": true
+          },
+          {
+            "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "tupleLiteral",
+            "named": true
+          }
+        ]
+      },
+      "then": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "exprBinary",
+            "named": true
+          },
+          {
+            "type": "exprBrackets",
+            "named": true
+          },
+          {
+            "type": "exprCall",
+            "named": true
+          },
+          {
+            "type": "exprCase",
+            "named": true
+          },
+          {
+            "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
+            "named": true
+          },
+          {
+            "type": "exprParens",
+            "named": true
+          },
+          {
+            "type": "exprSubscript",
+            "named": true
+          },
+          {
+            "type": "exprTpl",
+            "named": true
+          },
+          {
+            "type": "exprUnary",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "inherited",
+            "named": true
+          },
+          {
+            "type": "kFalse",
+            "named": true
+          },
+          {
+            "type": "kNil",
+            "named": true
+          },
+          {
+            "type": "kSpecialize",
+            "named": true
+          },
+          {
+            "type": "kTrue",
+            "named": true
+          },
+          {
+            "type": "lambda",
+            "named": true
+          },
+          {
+            "type": "literalNumber",
+            "named": true
+          },
+          {
+            "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "tupleLiteral",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "kElse",
+          "named": true
+        },
+        {
+          "type": "kIf",
+          "named": true
+        },
+        {
+          "type": "kThen",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "exprMatch",
+    "named": true,
+    "fields": {
+      "else": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "exprBinary",
+            "named": true
+          },
+          {
+            "type": "exprBrackets",
+            "named": true
+          },
+          {
+            "type": "exprCall",
+            "named": true
+          },
+          {
+            "type": "exprCase",
+            "named": true
+          },
+          {
+            "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
+            "named": true
+          },
+          {
+            "type": "exprParens",
+            "named": true
+          },
+          {
+            "type": "exprSubscript",
+            "named": true
+          },
+          {
+            "type": "exprTpl",
+            "named": true
+          },
+          {
+            "type": "exprUnary",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "inherited",
+            "named": true
+          },
+          {
+            "type": "kFalse",
+            "named": true
+          },
+          {
+            "type": "kNil",
+            "named": true
+          },
+          {
+            "type": "kSpecialize",
+            "named": true
+          },
+          {
+            "type": "kTrue",
+            "named": true
+          },
+          {
+            "type": "lambda",
+            "named": true
+          },
+          {
+            "type": "literalNumber",
+            "named": true
+          },
+          {
+            "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "tupleLiteral",
+            "named": true
+          }
+        ]
+      },
+      "pattern": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "matchPattern",
+            "named": true
+          }
+        ]
+      },
+      "subject": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "exprBinary",
+            "named": true
+          },
+          {
+            "type": "exprBrackets",
+            "named": true
+          },
+          {
+            "type": "exprCall",
+            "named": true
+          },
+          {
+            "type": "exprCase",
+            "named": true
+          },
+          {
+            "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
+            "named": true
+          },
+          {
+            "type": "exprParens",
+            "named": true
+          },
+          {
+            "type": "exprSubscript",
+            "named": true
+          },
+          {
+            "type": "exprTpl",
+            "named": true
+          },
+          {
+            "type": "exprUnary",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "inherited",
+            "named": true
+          },
+          {
+            "type": "kFalse",
+            "named": true
+          },
+          {
+            "type": "kNil",
+            "named": true
+          },
+          {
+            "type": "kSpecialize",
+            "named": true
+          },
+          {
+            "type": "kTrue",
+            "named": true
+          },
+          {
+            "type": "lambda",
+            "named": true
+          },
+          {
+            "type": "literalNumber",
+            "named": true
+          },
+          {
+            "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "tupleLiteral",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "exprBinary",
+            "named": true
+          },
+          {
+            "type": "exprBrackets",
+            "named": true
+          },
+          {
+            "type": "exprCall",
+            "named": true
+          },
+          {
+            "type": "exprCase",
+            "named": true
+          },
+          {
+            "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
+            "named": true
+          },
+          {
+            "type": "exprParens",
+            "named": true
+          },
+          {
+            "type": "exprSubscript",
+            "named": true
+          },
+          {
+            "type": "exprTpl",
+            "named": true
+          },
+          {
+            "type": "exprUnary",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "inherited",
+            "named": true
+          },
+          {
+            "type": "kFalse",
+            "named": true
+          },
+          {
+            "type": "kNil",
+            "named": true
+          },
+          {
+            "type": "kSpecialize",
+            "named": true
+          },
+          {
+            "type": "kTrue",
+            "named": true
+          },
+          {
+            "type": "lambda",
+            "named": true
+          },
+          {
+            "type": "literalNumber",
+            "named": true
+          },
+          {
+            "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "tupleLiteral",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "kElse",
+          "named": true
+        },
+        {
+          "type": "kEnd",
+          "named": true
+        },
+        {
+          "type": "kMatch",
+          "named": true
+        },
+        {
+          "type": "kOf",
+          "named": true
+        }
+      ]
     }
   },
   {
@@ -4014,7 +6193,19 @@
           "named": true
         },
         {
+          "type": "exprCase",
+          "named": true
+        },
+        {
           "type": "exprDot",
+          "named": true
+        },
+        {
+          "type": "exprIf",
+          "named": true
+        },
+        {
+          "type": "exprMatch",
           "named": true
         },
         {
@@ -4068,6 +6259,10 @@
         {
           "type": "literalString",
           "named": true
+        },
+        {
+          "type": "tupleLiteral",
+          "named": true
         }
       ]
     }
@@ -4103,7 +6298,19 @@
             "named": true
           },
           {
+            "type": "exprCase",
+            "named": true
+          },
+          {
             "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
             "named": true
           },
           {
@@ -4156,6 +6363,10 @@
           },
           {
             "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "tupleLiteral",
             "named": true
           }
         ]
@@ -4187,7 +6398,19 @@
             "named": true
           },
           {
+            "type": "exprCase",
+            "named": true
+          },
+          {
             "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
             "named": true
           },
           {
@@ -4240,6 +6463,10 @@
           },
           {
             "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "tupleLiteral",
             "named": true
           }
         ]
@@ -4261,7 +6488,19 @@
             "named": true
           },
           {
+            "type": "exprCase",
+            "named": true
+          },
+          {
             "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
             "named": true
           },
           {
@@ -4314,6 +6553,10 @@
           },
           {
             "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "tupleLiteral",
             "named": true
           }
         ]
@@ -4355,7 +6598,19 @@
             "named": true
           },
           {
+            "type": "exprCase",
+            "named": true
+          },
+          {
             "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
             "named": true
           },
           {
@@ -4409,6 +6664,10 @@
           {
             "type": "literalString",
             "named": true
+          },
+          {
+            "type": "tupleLiteral",
+            "named": true
           }
         ]
       },
@@ -4422,6 +6681,10 @@
           },
           {
             "type": "kAt",
+            "named": true
+          },
+          {
+            "type": "kAwait",
             "named": true
           },
           {
@@ -4457,11 +6720,19 @@
           "named": true
         },
         {
+          "type": "asyncBlock",
+          "named": true
+        },
+        {
           "type": "block",
           "named": true
         },
         {
           "type": "case",
+          "named": true
+        },
+        {
+          "type": "defer",
           "named": true
         },
         {
@@ -4493,6 +6764,18 @@
           "named": true
         },
         {
+          "type": "leave",
+          "named": true
+        },
+        {
+          "type": "lock",
+          "named": true
+        },
+        {
+          "type": "match",
+          "named": true
+        },
+        {
           "type": "raise",
           "named": true
         },
@@ -4502,6 +6785,14 @@
         },
         {
           "type": "statement",
+          "named": true
+        },
+        {
+          "type": "staticDef",
+          "named": true
+        },
+        {
+          "type": "syncBlock",
           "named": true
         },
         {
@@ -4544,11 +6835,19 @@
             "named": true
           },
           {
+            "type": "asyncBlock",
+            "named": true
+          },
+          {
             "type": "block",
             "named": true
           },
           {
             "type": "case",
+            "named": true
+          },
+          {
+            "type": "defer",
             "named": true
           },
           {
@@ -4572,6 +6871,18 @@
             "named": true
           },
           {
+            "type": "leave",
+            "named": true
+          },
+          {
+            "type": "lock",
+            "named": true
+          },
+          {
+            "type": "match",
+            "named": true
+          },
+          {
             "type": "raise",
             "named": true
           },
@@ -4581,6 +6892,14 @@
           },
           {
             "type": "statement",
+            "named": true
+          },
+          {
+            "type": "staticDef",
+            "named": true
+          },
+          {
+            "type": "syncBlock",
             "named": true
           },
           {
@@ -4601,9 +6920,9 @@
           }
         ]
       },
-      "end": {
+      "chunk": {
         "multiple": true,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "exprBinary",
@@ -4618,7 +6937,19 @@
             "named": true
           },
           {
+            "type": "exprCase",
+            "named": true
+          },
+          {
             "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
             "named": true
           },
           {
@@ -4672,6 +7003,100 @@
           {
             "type": "literalString",
             "named": true
+          },
+          {
+            "type": "tupleLiteral",
+            "named": true
+          }
+        ]
+      },
+      "end": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "exprBinary",
+            "named": true
+          },
+          {
+            "type": "exprBrackets",
+            "named": true
+          },
+          {
+            "type": "exprCall",
+            "named": true
+          },
+          {
+            "type": "exprCase",
+            "named": true
+          },
+          {
+            "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
+            "named": true
+          },
+          {
+            "type": "exprParens",
+            "named": true
+          },
+          {
+            "type": "exprSubscript",
+            "named": true
+          },
+          {
+            "type": "exprTpl",
+            "named": true
+          },
+          {
+            "type": "exprUnary",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "inherited",
+            "named": true
+          },
+          {
+            "type": "kFalse",
+            "named": true
+          },
+          {
+            "type": "kNil",
+            "named": true
+          },
+          {
+            "type": "kSpecialize",
+            "named": true
+          },
+          {
+            "type": "kTrue",
+            "named": true
+          },
+          {
+            "type": "lambda",
+            "named": true
+          },
+          {
+            "type": "literalNumber",
+            "named": true
+          },
+          {
+            "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "tupleLiteral",
+            "named": true
           }
         ]
       },
@@ -4684,12 +7109,110 @@
             "named": true
           }
         ]
+      },
+      "step": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "exprBinary",
+            "named": true
+          },
+          {
+            "type": "exprBrackets",
+            "named": true
+          },
+          {
+            "type": "exprCall",
+            "named": true
+          },
+          {
+            "type": "exprCase",
+            "named": true
+          },
+          {
+            "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
+            "named": true
+          },
+          {
+            "type": "exprParens",
+            "named": true
+          },
+          {
+            "type": "exprSubscript",
+            "named": true
+          },
+          {
+            "type": "exprTpl",
+            "named": true
+          },
+          {
+            "type": "exprUnary",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "inherited",
+            "named": true
+          },
+          {
+            "type": "kFalse",
+            "named": true
+          },
+          {
+            "type": "kNil",
+            "named": true
+          },
+          {
+            "type": "kSpecialize",
+            "named": true
+          },
+          {
+            "type": "kTrue",
+            "named": true
+          },
+          {
+            "type": "lambda",
+            "named": true
+          },
+          {
+            "type": "literalNumber",
+            "named": true
+          },
+          {
+            "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "tupleLiteral",
+            "named": true
+          }
+        ]
       }
     },
     "children": {
       "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "kChunk",
+          "named": true
+        },
+        {
+          "type": "kDefault",
+          "named": true
+        },
         {
           "type": "kDo",
           "named": true
@@ -4703,7 +7226,19 @@
           "named": true
         },
         {
+          "type": "kParallel",
+          "named": true
+        },
+        {
+          "type": "kStep",
+          "named": true
+        },
+        {
           "type": "kTo",
+          "named": true
+        },
+        {
+          "type": "kVar",
           "named": true
         }
       ]
@@ -4730,11 +7265,19 @@
             "named": true
           },
           {
+            "type": "asyncBlock",
+            "named": true
+          },
+          {
             "type": "block",
             "named": true
           },
           {
             "type": "case",
+            "named": true
+          },
+          {
+            "type": "defer",
             "named": true
           },
           {
@@ -4758,6 +7301,18 @@
             "named": true
           },
           {
+            "type": "leave",
+            "named": true
+          },
+          {
+            "type": "lock",
+            "named": true
+          },
+          {
+            "type": "match",
+            "named": true
+          },
+          {
             "type": "raise",
             "named": true
           },
@@ -4767,6 +7322,14 @@
           },
           {
             "type": "statement",
+            "named": true
+          },
+          {
+            "type": "staticDef",
+            "named": true
+          },
+          {
+            "type": "syncBlock",
             "named": true
           },
           {
@@ -4804,7 +7367,19 @@
             "named": true
           },
           {
+            "type": "exprCase",
+            "named": true
+          },
+          {
             "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
             "named": true
           },
           {
@@ -4857,6 +7432,10 @@
           },
           {
             "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "tupleLiteral",
             "named": true
           }
         ]
@@ -4878,7 +7457,19 @@
             "named": true
           },
           {
+            "type": "exprCase",
+            "named": true
+          },
+          {
             "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
             "named": true
           },
           {
@@ -4922,6 +7513,10 @@
             "named": true
           },
           {
+            "type": "kVar",
+            "named": true
+          },
+          {
             "type": "lambda",
             "named": true
           },
@@ -4931,6 +7526,14 @@
           },
           {
             "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "tupleLiteral",
+            "named": true
+          },
+          {
+            "type": "tupleNames",
             "named": true
           }
         ]
@@ -5158,7 +7761,19 @@
           "named": true
         },
         {
+          "type": "exprCase",
+          "named": true
+        },
+        {
           "type": "exprDot",
+          "named": true
+        },
+        {
+          "type": "exprIf",
+          "named": true
+        },
+        {
+          "type": "exprMatch",
           "named": true
         },
         {
@@ -5212,6 +7827,10 @@
         {
           "type": "literalString",
           "named": true
+        },
+        {
+          "type": "tupleLiteral",
+          "named": true
         }
       ]
     }
@@ -5237,7 +7856,19 @@
             "named": true
           },
           {
+            "type": "exprCase",
+            "named": true
+          },
+          {
             "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
             "named": true
           },
           {
@@ -5291,6 +7922,10 @@
           {
             "type": "literalString",
             "named": true
+          },
+          {
+            "type": "tupleLiteral",
+            "named": true
           }
         ]
       },
@@ -5311,11 +7946,19 @@
             "named": true
           },
           {
+            "type": "asyncBlock",
+            "named": true
+          },
+          {
             "type": "block",
             "named": true
           },
           {
             "type": "case",
+            "named": true
+          },
+          {
+            "type": "defer",
             "named": true
           },
           {
@@ -5339,6 +7982,18 @@
             "named": true
           },
           {
+            "type": "leave",
+            "named": true
+          },
+          {
+            "type": "lock",
+            "named": true
+          },
+          {
+            "type": "match",
+            "named": true
+          },
+          {
             "type": "raise",
             "named": true
           },
@@ -5348,6 +8003,14 @@
           },
           {
             "type": "statement",
+            "named": true
+          },
+          {
+            "type": "staticDef",
+            "named": true
+          },
+          {
+            "type": "syncBlock",
             "named": true
           },
           {
@@ -5405,7 +8068,19 @@
             "named": true
           },
           {
+            "type": "exprCase",
+            "named": true
+          },
+          {
             "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
             "named": true
           },
           {
@@ -5459,6 +8134,10 @@
           {
             "type": "literalString",
             "named": true
+          },
+          {
+            "type": "tupleLiteral",
+            "named": true
           }
         ]
       },
@@ -5479,11 +8158,19 @@
             "named": true
           },
           {
+            "type": "asyncBlock",
+            "named": true
+          },
+          {
             "type": "block",
             "named": true
           },
           {
             "type": "case",
+            "named": true
+          },
+          {
+            "type": "defer",
             "named": true
           },
           {
@@ -5507,6 +8194,18 @@
             "named": true
           },
           {
+            "type": "leave",
+            "named": true
+          },
+          {
+            "type": "lock",
+            "named": true
+          },
+          {
+            "type": "match",
+            "named": true
+          },
+          {
             "type": "raise",
             "named": true
           },
@@ -5516,6 +8215,14 @@
           },
           {
             "type": "statement",
+            "named": true
+          },
+          {
+            "type": "staticDef",
+            "named": true
+          },
+          {
+            "type": "syncBlock",
             "named": true
           },
           {
@@ -5549,11 +8256,19 @@
             "named": true
           },
           {
+            "type": "asyncBlock",
+            "named": true
+          },
+          {
             "type": "block",
             "named": true
           },
           {
             "type": "case",
+            "named": true
+          },
+          {
+            "type": "defer",
             "named": true
           },
           {
@@ -5577,6 +8292,18 @@
             "named": true
           },
           {
+            "type": "leave",
+            "named": true
+          },
+          {
+            "type": "lock",
+            "named": true
+          },
+          {
+            "type": "match",
+            "named": true
+          },
+          {
             "type": "raise",
             "named": true
           },
@@ -5586,6 +8313,14 @@
           },
           {
             "type": "statement",
+            "named": true
+          },
+          {
+            "type": "staticDef",
+            "named": true
+          },
+          {
+            "type": "syncBlock",
             "named": true
           },
           {
@@ -5655,6 +8390,10 @@
           "named": true
         },
         {
+          "type": "declStatics",
+          "named": true
+        },
+        {
           "type": "declTypes",
           "named": true
         },
@@ -5713,11 +8452,19 @@
           "named": true
         },
         {
+          "type": "asyncBlock",
+          "named": true
+        },
+        {
           "type": "block",
           "named": true
         },
         {
           "type": "case",
+          "named": true
+        },
+        {
+          "type": "defer",
           "named": true
         },
         {
@@ -5749,6 +8496,18 @@
           "named": true
         },
         {
+          "type": "leave",
+          "named": true
+        },
+        {
+          "type": "lock",
+          "named": true
+        },
+        {
+          "type": "match",
+          "named": true
+        },
+        {
           "type": "raise",
           "named": true
         },
@@ -5758,6 +8517,14 @@
         },
         {
           "type": "statement",
+          "named": true
+        },
+        {
+          "type": "staticDef",
+          "named": true
+        },
+        {
+          "type": "syncBlock",
           "named": true
         },
         {
@@ -5904,6 +8671,10 @@
             "named": true
           },
           {
+            "type": "declStatics",
+            "named": true
+          },
+          {
             "type": "declTypes",
             "named": true
           },
@@ -5948,6 +8719,112 @@
     }
   },
   {
+    "type": "leave",
+    "named": true,
+    "fields": {
+      "value": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "exprBinary",
+            "named": true
+          },
+          {
+            "type": "exprBrackets",
+            "named": true
+          },
+          {
+            "type": "exprCall",
+            "named": true
+          },
+          {
+            "type": "exprCase",
+            "named": true
+          },
+          {
+            "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
+            "named": true
+          },
+          {
+            "type": "exprParens",
+            "named": true
+          },
+          {
+            "type": "exprSubscript",
+            "named": true
+          },
+          {
+            "type": "exprTpl",
+            "named": true
+          },
+          {
+            "type": "exprUnary",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "inherited",
+            "named": true
+          },
+          {
+            "type": "kFalse",
+            "named": true
+          },
+          {
+            "type": "kNil",
+            "named": true
+          },
+          {
+            "type": "kSpecialize",
+            "named": true
+          },
+          {
+            "type": "kTrue",
+            "named": true
+          },
+          {
+            "type": "lambda",
+            "named": true
+          },
+          {
+            "type": "literalNumber",
+            "named": true
+          },
+          {
+            "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "tupleLiteral",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "kLeave",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "legacyFormat",
     "named": true,
     "fields": {},
@@ -5968,7 +8845,19 @@
           "named": true
         },
         {
+          "type": "exprCase",
+          "named": true
+        },
+        {
           "type": "exprDot",
+          "named": true
+        },
+        {
+          "type": "exprIf",
+          "named": true
+        },
+        {
+          "type": "exprMatch",
           "named": true
         },
         {
@@ -6022,6 +8911,10 @@
         {
           "type": "literalString",
           "named": true
+        },
+        {
+          "type": "tupleLiteral",
+          "named": true
         }
       ]
     }
@@ -6056,6 +8949,10 @@
         },
         {
           "type": "declProc",
+          "named": true
+        },
+        {
+          "type": "declStatics",
           "named": true
         },
         {
@@ -6099,6 +8996,101 @@
     "fields": {}
   },
   {
+    "type": "literalInterpolatedString",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "exprBinary",
+          "named": true
+        },
+        {
+          "type": "exprBrackets",
+          "named": true
+        },
+        {
+          "type": "exprCall",
+          "named": true
+        },
+        {
+          "type": "exprCase",
+          "named": true
+        },
+        {
+          "type": "exprDot",
+          "named": true
+        },
+        {
+          "type": "exprIf",
+          "named": true
+        },
+        {
+          "type": "exprMatch",
+          "named": true
+        },
+        {
+          "type": "exprParens",
+          "named": true
+        },
+        {
+          "type": "exprSubscript",
+          "named": true
+        },
+        {
+          "type": "exprTpl",
+          "named": true
+        },
+        {
+          "type": "exprUnary",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "inherited",
+          "named": true
+        },
+        {
+          "type": "kFalse",
+          "named": true
+        },
+        {
+          "type": "kNil",
+          "named": true
+        },
+        {
+          "type": "kSpecialize",
+          "named": true
+        },
+        {
+          "type": "kTrue",
+          "named": true
+        },
+        {
+          "type": "lambda",
+          "named": true
+        },
+        {
+          "type": "literalNumber",
+          "named": true
+        },
+        {
+          "type": "literalString",
+          "named": true
+        },
+        {
+          "type": "tupleLiteral",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "literalNumber",
     "named": true,
     "fields": {}
@@ -6113,6 +9105,771 @@
       "types": [
         {
           "type": "literalChar",
+          "named": true
+        },
+        {
+          "type": "literalInterpolatedString",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "lock",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "asm",
+            "named": true
+          },
+          {
+            "type": "assignment",
+            "named": true
+          },
+          {
+            "type": "asyncBlock",
+            "named": true
+          },
+          {
+            "type": "block",
+            "named": true
+          },
+          {
+            "type": "case",
+            "named": true
+          },
+          {
+            "type": "defer",
+            "named": true
+          },
+          {
+            "type": "for",
+            "named": true
+          },
+          {
+            "type": "foreach",
+            "named": true
+          },
+          {
+            "type": "goto",
+            "named": true
+          },
+          {
+            "type": "if",
+            "named": true
+          },
+          {
+            "type": "ifElse",
+            "named": true
+          },
+          {
+            "type": "leave",
+            "named": true
+          },
+          {
+            "type": "lock",
+            "named": true
+          },
+          {
+            "type": "match",
+            "named": true
+          },
+          {
+            "type": "raise",
+            "named": true
+          },
+          {
+            "type": "repeat",
+            "named": true
+          },
+          {
+            "type": "statement",
+            "named": true
+          },
+          {
+            "type": "staticDef",
+            "named": true
+          },
+          {
+            "type": "syncBlock",
+            "named": true
+          },
+          {
+            "type": "try",
+            "named": true
+          },
+          {
+            "type": "varDef",
+            "named": true
+          },
+          {
+            "type": "while",
+            "named": true
+          },
+          {
+            "type": "with",
+            "named": true
+          }
+        ]
+      },
+      "elseBody": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": ";",
+            "named": false
+          },
+          {
+            "type": "asm",
+            "named": true
+          },
+          {
+            "type": "assignment",
+            "named": true
+          },
+          {
+            "type": "asyncBlock",
+            "named": true
+          },
+          {
+            "type": "block",
+            "named": true
+          },
+          {
+            "type": "case",
+            "named": true
+          },
+          {
+            "type": "defer",
+            "named": true
+          },
+          {
+            "type": "for",
+            "named": true
+          },
+          {
+            "type": "foreach",
+            "named": true
+          },
+          {
+            "type": "goto",
+            "named": true
+          },
+          {
+            "type": "if",
+            "named": true
+          },
+          {
+            "type": "ifElse",
+            "named": true
+          },
+          {
+            "type": "leave",
+            "named": true
+          },
+          {
+            "type": "lock",
+            "named": true
+          },
+          {
+            "type": "match",
+            "named": true
+          },
+          {
+            "type": "raise",
+            "named": true
+          },
+          {
+            "type": "repeat",
+            "named": true
+          },
+          {
+            "type": "statement",
+            "named": true
+          },
+          {
+            "type": "staticDef",
+            "named": true
+          },
+          {
+            "type": "syncBlock",
+            "named": true
+          },
+          {
+            "type": "try",
+            "named": true
+          },
+          {
+            "type": "varDef",
+            "named": true
+          },
+          {
+            "type": "while",
+            "named": true
+          },
+          {
+            "type": "with",
+            "named": true
+          }
+        ]
+      },
+      "target": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "exprBinary",
+            "named": true
+          },
+          {
+            "type": "exprBrackets",
+            "named": true
+          },
+          {
+            "type": "exprCall",
+            "named": true
+          },
+          {
+            "type": "exprCase",
+            "named": true
+          },
+          {
+            "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
+            "named": true
+          },
+          {
+            "type": "exprParens",
+            "named": true
+          },
+          {
+            "type": "exprSubscript",
+            "named": true
+          },
+          {
+            "type": "exprTpl",
+            "named": true
+          },
+          {
+            "type": "exprUnary",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "inherited",
+            "named": true
+          },
+          {
+            "type": "kFalse",
+            "named": true
+          },
+          {
+            "type": "kNil",
+            "named": true
+          },
+          {
+            "type": "kSpecialize",
+            "named": true
+          },
+          {
+            "type": "kTrue",
+            "named": true
+          },
+          {
+            "type": "lambda",
+            "named": true
+          },
+          {
+            "type": "literalNumber",
+            "named": true
+          },
+          {
+            "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "tupleLiteral",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "kDo",
+          "named": true
+        },
+        {
+          "type": "kElse",
+          "named": true
+        },
+        {
+          "type": "kLock",
+          "named": true
+        },
+        {
+          "type": "kTrylock",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "match",
+    "named": true,
+    "fields": {
+      "subject": {
+        "multiple": true,
+        "required": true,
+        "types": [
+          {
+            "type": "exprBinary",
+            "named": true
+          },
+          {
+            "type": "exprBrackets",
+            "named": true
+          },
+          {
+            "type": "exprCall",
+            "named": true
+          },
+          {
+            "type": "exprCase",
+            "named": true
+          },
+          {
+            "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
+            "named": true
+          },
+          {
+            "type": "exprParens",
+            "named": true
+          },
+          {
+            "type": "exprSubscript",
+            "named": true
+          },
+          {
+            "type": "exprTpl",
+            "named": true
+          },
+          {
+            "type": "exprUnary",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "inherited",
+            "named": true
+          },
+          {
+            "type": "kFalse",
+            "named": true
+          },
+          {
+            "type": "kNil",
+            "named": true
+          },
+          {
+            "type": "kSpecialize",
+            "named": true
+          },
+          {
+            "type": "kTrue",
+            "named": true
+          },
+          {
+            "type": "lambda",
+            "named": true
+          },
+          {
+            "type": "literalNumber",
+            "named": true
+          },
+          {
+            "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "tupleLiteral",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "asm",
+          "named": true
+        },
+        {
+          "type": "assignment",
+          "named": true
+        },
+        {
+          "type": "asyncBlock",
+          "named": true
+        },
+        {
+          "type": "block",
+          "named": true
+        },
+        {
+          "type": "case",
+          "named": true
+        },
+        {
+          "type": "defer",
+          "named": true
+        },
+        {
+          "type": "for",
+          "named": true
+        },
+        {
+          "type": "foreach",
+          "named": true
+        },
+        {
+          "type": "goto",
+          "named": true
+        },
+        {
+          "type": "if",
+          "named": true
+        },
+        {
+          "type": "ifElse",
+          "named": true
+        },
+        {
+          "type": "kElse",
+          "named": true
+        },
+        {
+          "type": "kEnd",
+          "named": true
+        },
+        {
+          "type": "kMatch",
+          "named": true
+        },
+        {
+          "type": "kOf",
+          "named": true
+        },
+        {
+          "type": "label",
+          "named": true
+        },
+        {
+          "type": "leave",
+          "named": true
+        },
+        {
+          "type": "lock",
+          "named": true
+        },
+        {
+          "type": "match",
+          "named": true
+        },
+        {
+          "type": "matchCase",
+          "named": true
+        },
+        {
+          "type": "raise",
+          "named": true
+        },
+        {
+          "type": "repeat",
+          "named": true
+        },
+        {
+          "type": "statement",
+          "named": true
+        },
+        {
+          "type": "staticDef",
+          "named": true
+        },
+        {
+          "type": "syncBlock",
+          "named": true
+        },
+        {
+          "type": "try",
+          "named": true
+        },
+        {
+          "type": "varDef",
+          "named": true
+        },
+        {
+          "type": "while",
+          "named": true
+        },
+        {
+          "type": "with",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "matchCase",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": ";",
+            "named": false
+          },
+          {
+            "type": "asm",
+            "named": true
+          },
+          {
+            "type": "assignment",
+            "named": true
+          },
+          {
+            "type": "asyncBlock",
+            "named": true
+          },
+          {
+            "type": "block",
+            "named": true
+          },
+          {
+            "type": "case",
+            "named": true
+          },
+          {
+            "type": "defer",
+            "named": true
+          },
+          {
+            "type": "for",
+            "named": true
+          },
+          {
+            "type": "foreach",
+            "named": true
+          },
+          {
+            "type": "goto",
+            "named": true
+          },
+          {
+            "type": "if",
+            "named": true
+          },
+          {
+            "type": "ifElse",
+            "named": true
+          },
+          {
+            "type": "leave",
+            "named": true
+          },
+          {
+            "type": "lock",
+            "named": true
+          },
+          {
+            "type": "match",
+            "named": true
+          },
+          {
+            "type": "raise",
+            "named": true
+          },
+          {
+            "type": "repeat",
+            "named": true
+          },
+          {
+            "type": "statement",
+            "named": true
+          },
+          {
+            "type": "staticDef",
+            "named": true
+          },
+          {
+            "type": "syncBlock",
+            "named": true
+          },
+          {
+            "type": "try",
+            "named": true
+          },
+          {
+            "type": "varDef",
+            "named": true
+          },
+          {
+            "type": "while",
+            "named": true
+          },
+          {
+            "type": "with",
+            "named": true
+          }
+        ]
+      },
+      "pattern": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "matchPattern",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
+    "type": "matchPattern",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "exprBinary",
+          "named": true
+        },
+        {
+          "type": "exprBrackets",
+          "named": true
+        },
+        {
+          "type": "exprCall",
+          "named": true
+        },
+        {
+          "type": "exprCase",
+          "named": true
+        },
+        {
+          "type": "exprDot",
+          "named": true
+        },
+        {
+          "type": "exprIf",
+          "named": true
+        },
+        {
+          "type": "exprMatch",
+          "named": true
+        },
+        {
+          "type": "exprParens",
+          "named": true
+        },
+        {
+          "type": "exprSubscript",
+          "named": true
+        },
+        {
+          "type": "exprTpl",
+          "named": true
+        },
+        {
+          "type": "exprUnary",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "inherited",
+          "named": true
+        },
+        {
+          "type": "kFalse",
+          "named": true
+        },
+        {
+          "type": "kNil",
+          "named": true
+        },
+        {
+          "type": "kOtherwise",
+          "named": true
+        },
+        {
+          "type": "kSpecialize",
+          "named": true
+        },
+        {
+          "type": "kTrue",
+          "named": true
+        },
+        {
+          "type": "kWildcard",
+          "named": true
+        },
+        {
+          "type": "lambda",
+          "named": true
+        },
+        {
+          "type": "literalNumber",
+          "named": true
+        },
+        {
+          "type": "literalString",
+          "named": true
+        },
+        {
+          "type": "range",
+          "named": true
+        },
+        {
+          "type": "tupleLiteral",
           "named": true
         }
       ]
@@ -6233,6 +9990,136 @@
     }
   },
   {
+    "type": "outVarArg",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "typeref",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "exprBinary",
+            "named": true
+          },
+          {
+            "type": "exprBrackets",
+            "named": true
+          },
+          {
+            "type": "exprCall",
+            "named": true
+          },
+          {
+            "type": "exprCase",
+            "named": true
+          },
+          {
+            "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
+            "named": true
+          },
+          {
+            "type": "exprParens",
+            "named": true
+          },
+          {
+            "type": "exprSubscript",
+            "named": true
+          },
+          {
+            "type": "exprTpl",
+            "named": true
+          },
+          {
+            "type": "exprUnary",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "inherited",
+            "named": true
+          },
+          {
+            "type": "kFalse",
+            "named": true
+          },
+          {
+            "type": "kNil",
+            "named": true
+          },
+          {
+            "type": "kSpecialize",
+            "named": true
+          },
+          {
+            "type": "kTrue",
+            "named": true
+          },
+          {
+            "type": "lambda",
+            "named": true
+          },
+          {
+            "type": "literalNumber",
+            "named": true
+          },
+          {
+            "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "tupleLiteral",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "kAssign",
+          "named": true
+        },
+        {
+          "type": "kVar",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "procAttribute",
     "named": true,
     "fields": {
@@ -6253,7 +10140,19 @@
             "named": true
           },
           {
+            "type": "exprCase",
+            "named": true
+          },
+          {
             "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
             "named": true
           },
           {
@@ -6311,6 +10210,10 @@
           {
             "type": "literalString",
             "named": true
+          },
+          {
+            "type": "tupleLiteral",
+            "named": true
           }
         ]
       }
@@ -6332,7 +10235,19 @@
           "named": true
         },
         {
+          "type": "exprCase",
+          "named": true
+        },
+        {
           "type": "exprDot",
+          "named": true
+        },
+        {
+          "type": "exprIf",
+          "named": true
+        },
+        {
+          "type": "exprMatch",
           "named": true
         },
         {
@@ -6556,6 +10471,10 @@
           "named": true
         },
         {
+          "type": "kZeroinit",
+          "named": true
+        },
+        {
           "type": "lambda",
           "named": true
         },
@@ -6565,6 +10484,10 @@
         },
         {
           "type": "literalString",
+          "named": true
+        },
+        {
+          "type": "tupleLiteral",
           "named": true
         }
       ]
@@ -6591,7 +10514,19 @@
           "named": true
         },
         {
+          "type": "exprCase",
+          "named": true
+        },
+        {
           "type": "exprDot",
+          "named": true
+        },
+        {
+          "type": "exprIf",
+          "named": true
+        },
+        {
+          "type": "exprMatch",
           "named": true
         },
         {
@@ -6661,6 +10596,10 @@
         {
           "type": "literalString",
           "named": true
+        },
+        {
+          "type": "tupleLiteral",
+          "named": true
         }
       ]
     }
@@ -6695,6 +10634,10 @@
         },
         {
           "type": "declProc",
+          "named": true
+        },
+        {
+          "type": "declStatics",
           "named": true
         },
         {
@@ -6749,7 +10692,19 @@
             "named": true
           },
           {
+            "type": "exprCase",
+            "named": true
+          },
+          {
             "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
             "named": true
           },
           {
@@ -6803,6 +10758,10 @@
           {
             "type": "literalString",
             "named": true
+          },
+          {
+            "type": "tupleLiteral",
+            "named": true
           }
         ]
       }
@@ -6839,7 +10798,19 @@
           "named": true
         },
         {
+          "type": "exprCase",
+          "named": true
+        },
+        {
           "type": "exprDot",
+          "named": true
+        },
+        {
+          "type": "exprIf",
+          "named": true
+        },
+        {
+          "type": "exprMatch",
           "named": true
         },
         {
@@ -6892,6 +10863,10 @@
         },
         {
           "type": "literalString",
+          "named": true
+        },
+        {
+          "type": "tupleLiteral",
           "named": true
         }
       ]
@@ -6947,7 +10922,19 @@
             "named": true
           },
           {
+            "type": "exprCase",
+            "named": true
+          },
+          {
             "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
             "named": true
           },
           {
@@ -7005,6 +10992,10 @@
           {
             "type": "recInitializer",
             "named": true
+          },
+          {
+            "type": "tupleLiteral",
+            "named": true
           }
         ]
       }
@@ -7041,7 +11032,19 @@
             "named": true
           },
           {
+            "type": "exprCase",
+            "named": true
+          },
+          {
             "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
             "named": true
           },
           {
@@ -7095,6 +11098,10 @@
           {
             "type": "literalString",
             "named": true
+          },
+          {
+            "type": "tupleLiteral",
+            "named": true
           }
         ]
       }
@@ -7141,6 +11148,10 @@
         },
         {
           "type": "declProc",
+          "named": true
+        },
+        {
+          "type": "declStatics",
           "named": true
         },
         {
@@ -7195,7 +11206,19 @@
           "named": true
         },
         {
+          "type": "exprCase",
+          "named": true
+        },
+        {
           "type": "exprDot",
+          "named": true
+        },
+        {
+          "type": "exprIf",
+          "named": true
+        },
+        {
+          "type": "exprMatch",
           "named": true
         },
         {
@@ -7248,6 +11271,10 @@
         },
         {
           "type": "literalString",
+          "named": true
+        },
+        {
+          "type": "tupleLiteral",
           "named": true
         }
       ]
@@ -7274,7 +11301,19 @@
           "named": true
         },
         {
+          "type": "exprCase",
+          "named": true
+        },
+        {
           "type": "exprDot",
+          "named": true
+        },
+        {
+          "type": "exprIf",
+          "named": true
+        },
+        {
+          "type": "exprMatch",
           "named": true
         },
         {
@@ -7328,6 +11367,10 @@
         {
           "type": "literalString",
           "named": true
+        },
+        {
+          "type": "tupleLiteral",
+          "named": true
         }
       ]
     }
@@ -7349,11 +11392,19 @@
           "named": true
         },
         {
+          "type": "asyncBlock",
+          "named": true
+        },
+        {
           "type": "block",
           "named": true
         },
         {
           "type": "case",
+          "named": true
+        },
+        {
+          "type": "defer",
           "named": true
         },
         {
@@ -7381,6 +11432,18 @@
           "named": true
         },
         {
+          "type": "leave",
+          "named": true
+        },
+        {
+          "type": "lock",
+          "named": true
+        },
+        {
+          "type": "match",
+          "named": true
+        },
+        {
           "type": "raise",
           "named": true
         },
@@ -7390,6 +11453,14 @@
         },
         {
           "type": "statement",
+          "named": true
+        },
+        {
+          "type": "staticDef",
+          "named": true
+        },
+        {
+          "type": "syncBlock",
           "named": true
         },
         {
@@ -7406,6 +11477,262 @@
         },
         {
           "type": "with",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "staticDef",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "typeref",
+            "named": true
+          }
+        ]
+      },
+      "value": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": "exprBinary",
+            "named": true
+          },
+          {
+            "type": "exprBrackets",
+            "named": true
+          },
+          {
+            "type": "exprCall",
+            "named": true
+          },
+          {
+            "type": "exprCase",
+            "named": true
+          },
+          {
+            "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
+            "named": true
+          },
+          {
+            "type": "exprParens",
+            "named": true
+          },
+          {
+            "type": "exprSubscript",
+            "named": true
+          },
+          {
+            "type": "exprTpl",
+            "named": true
+          },
+          {
+            "type": "exprUnary",
+            "named": true
+          },
+          {
+            "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "inherited",
+            "named": true
+          },
+          {
+            "type": "kFalse",
+            "named": true
+          },
+          {
+            "type": "kNil",
+            "named": true
+          },
+          {
+            "type": "kSpecialize",
+            "named": true
+          },
+          {
+            "type": "kTrue",
+            "named": true
+          },
+          {
+            "type": "lambda",
+            "named": true
+          },
+          {
+            "type": "literalNumber",
+            "named": true
+          },
+          {
+            "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "tupleLiteral",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "kAssign",
+          "named": true
+        },
+        {
+          "type": "kEq",
+          "named": true
+        },
+        {
+          "type": "kStatic",
+          "named": true
+        },
+        {
+          "type": "kThreadstatic",
+          "named": true
+        },
+        {
+          "type": "kTstatic",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "syncBlock",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "asm",
+            "named": true
+          },
+          {
+            "type": "assignment",
+            "named": true
+          },
+          {
+            "type": "asyncBlock",
+            "named": true
+          },
+          {
+            "type": "block",
+            "named": true
+          },
+          {
+            "type": "case",
+            "named": true
+          },
+          {
+            "type": "defer",
+            "named": true
+          },
+          {
+            "type": "for",
+            "named": true
+          },
+          {
+            "type": "foreach",
+            "named": true
+          },
+          {
+            "type": "goto",
+            "named": true
+          },
+          {
+            "type": "if",
+            "named": true
+          },
+          {
+            "type": "ifElse",
+            "named": true
+          },
+          {
+            "type": "leave",
+            "named": true
+          },
+          {
+            "type": "lock",
+            "named": true
+          },
+          {
+            "type": "match",
+            "named": true
+          },
+          {
+            "type": "raise",
+            "named": true
+          },
+          {
+            "type": "repeat",
+            "named": true
+          },
+          {
+            "type": "statement",
+            "named": true
+          },
+          {
+            "type": "staticDef",
+            "named": true
+          },
+          {
+            "type": "syncBlock",
+            "named": true
+          },
+          {
+            "type": "try",
+            "named": true
+          },
+          {
+            "type": "varDef",
+            "named": true
+          },
+          {
+            "type": "while",
+            "named": true
+          },
+          {
+            "type": "with",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
+        {
+          "type": "kSync",
           "named": true
         }
       ]
@@ -7478,6 +11805,172 @@
     }
   },
   {
+    "type": "tupleLiteral",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "tupleLiteralField",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "tupleLiteralField",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": false,
+        "required": false,
+        "types": [
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "exprBinary",
+          "named": true
+        },
+        {
+          "type": "exprBrackets",
+          "named": true
+        },
+        {
+          "type": "exprCall",
+          "named": true
+        },
+        {
+          "type": "exprCase",
+          "named": true
+        },
+        {
+          "type": "exprDot",
+          "named": true
+        },
+        {
+          "type": "exprIf",
+          "named": true
+        },
+        {
+          "type": "exprMatch",
+          "named": true
+        },
+        {
+          "type": "exprParens",
+          "named": true
+        },
+        {
+          "type": "exprSubscript",
+          "named": true
+        },
+        {
+          "type": "exprTpl",
+          "named": true
+        },
+        {
+          "type": "exprUnary",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "inherited",
+          "named": true
+        },
+        {
+          "type": "kFalse",
+          "named": true
+        },
+        {
+          "type": "kNil",
+          "named": true
+        },
+        {
+          "type": "kSpecialize",
+          "named": true
+        },
+        {
+          "type": "kTrue",
+          "named": true
+        },
+        {
+          "type": "lambda",
+          "named": true
+        },
+        {
+          "type": "literalNumber",
+          "named": true
+        },
+        {
+          "type": "literalString",
+          "named": true
+        },
+        {
+          "type": "tupleLiteral",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "tupleNames",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "tupleTypeGroup",
+    "named": true,
+    "fields": {
+      "name": {
+        "multiple": true,
+        "required": false,
+        "types": [
+          {
+            "type": ",",
+            "named": false
+          },
+          {
+            "type": "identifier",
+            "named": true
+          }
+        ]
+      },
+      "type": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "typeref",
+            "named": true
+          }
+        ]
+      }
+    }
+  },
+  {
     "type": "type",
     "named": true,
     "fields": {},
@@ -7511,6 +12004,10 @@
         },
         {
           "type": "declString",
+          "named": true
+        },
+        {
+          "type": "declTuple",
           "named": true
         },
         {
@@ -7556,7 +12053,19 @@
           "named": true
         },
         {
+          "type": "exprCase",
+          "named": true
+        },
+        {
           "type": "exprDot",
+          "named": true
+        },
+        {
+          "type": "exprIf",
+          "named": true
+        },
+        {
+          "type": "exprMatch",
           "named": true
         },
         {
@@ -7616,6 +12125,10 @@
           "named": true
         },
         {
+          "type": "tupleLiteral",
+          "named": true
+        },
+        {
           "type": "typerefDot",
           "named": true
         },
@@ -7625,6 +12138,10 @@
         },
         {
           "type": "typerefTpl",
+          "named": true
+        },
+        {
+          "type": "typerefTypeOf",
           "named": true
         }
       ]
@@ -7653,6 +12170,10 @@
         {
           "type": "typerefTpl",
           "named": true
+        },
+        {
+          "type": "typerefTypeOf",
+          "named": true
         }
       ]
     }
@@ -7679,6 +12200,10 @@
           },
           {
             "type": "typerefTpl",
+            "named": true
+          },
+          {
+            "type": "typerefTypeOf",
             "named": true
           }
         ]
@@ -7712,6 +12237,10 @@
           {
             "type": "typerefTpl",
             "named": true
+          },
+          {
+            "type": "typerefTypeOf",
+            "named": true
           }
         ]
       }
@@ -7739,6 +12268,10 @@
           },
           {
             "type": "typerefTpl",
+            "named": true
+          },
+          {
+            "type": "typerefTypeOf",
             "named": true
           }
         ]
@@ -7788,6 +12321,10 @@
           {
             "type": "typerefTpl",
             "named": true
+          },
+          {
+            "type": "typerefTypeOf",
+            "named": true
           }
         ]
       }
@@ -7802,6 +12339,224 @@
         },
         {
           "type": "kLt",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "typerefTypeOf",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "exprBinary",
+          "named": true
+        },
+        {
+          "type": "exprBrackets",
+          "named": true
+        },
+        {
+          "type": "exprCall",
+          "named": true
+        },
+        {
+          "type": "exprCase",
+          "named": true
+        },
+        {
+          "type": "exprDot",
+          "named": true
+        },
+        {
+          "type": "exprIf",
+          "named": true
+        },
+        {
+          "type": "exprMatch",
+          "named": true
+        },
+        {
+          "type": "exprParens",
+          "named": true
+        },
+        {
+          "type": "exprSubscript",
+          "named": true
+        },
+        {
+          "type": "exprTpl",
+          "named": true
+        },
+        {
+          "type": "exprUnary",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "inherited",
+          "named": true
+        },
+        {
+          "type": "kFalse",
+          "named": true
+        },
+        {
+          "type": "kNil",
+          "named": true
+        },
+        {
+          "type": "kSpecialize",
+          "named": true
+        },
+        {
+          "type": "kTrue",
+          "named": true
+        },
+        {
+          "type": "kType",
+          "named": true
+        },
+        {
+          "type": "lambda",
+          "named": true
+        },
+        {
+          "type": "literalNumber",
+          "named": true
+        },
+        {
+          "type": "literalString",
+          "named": true
+        },
+        {
+          "type": "tupleLiteral",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "unionModifier",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "exprBinary",
+          "named": true
+        },
+        {
+          "type": "exprBrackets",
+          "named": true
+        },
+        {
+          "type": "exprCall",
+          "named": true
+        },
+        {
+          "type": "exprCase",
+          "named": true
+        },
+        {
+          "type": "exprDot",
+          "named": true
+        },
+        {
+          "type": "exprIf",
+          "named": true
+        },
+        {
+          "type": "exprMatch",
+          "named": true
+        },
+        {
+          "type": "exprParens",
+          "named": true
+        },
+        {
+          "type": "exprSubscript",
+          "named": true
+        },
+        {
+          "type": "exprTpl",
+          "named": true
+        },
+        {
+          "type": "exprUnary",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "inherited",
+          "named": true
+        },
+        {
+          "type": "kAlign",
+          "named": true
+        },
+        {
+          "type": "kBitalign",
+          "named": true
+        },
+        {
+          "type": "kBitsize",
+          "named": true
+        },
+        {
+          "type": "kFalse",
+          "named": true
+        },
+        {
+          "type": "kNil",
+          "named": true
+        },
+        {
+          "type": "kOf",
+          "named": true
+        },
+        {
+          "type": "kSize",
+          "named": true
+        },
+        {
+          "type": "kSpecialize",
+          "named": true
+        },
+        {
+          "type": "kTrue",
+          "named": true
+        },
+        {
+          "type": "lambda",
+          "named": true
+        },
+        {
+          "type": "literalNumber",
+          "named": true
+        },
+        {
+          "type": "literalString",
+          "named": true
+        },
+        {
+          "type": "tupleLiteral",
+          "named": true
+        },
+        {
+          "type": "typeref",
           "named": true
         }
       ]
@@ -7876,6 +12631,10 @@
         {
           "type": "kVar",
           "named": true
+        },
+        {
+          "type": "tupleNames",
+          "named": true
         }
       ]
     }
@@ -7931,11 +12690,19 @@
             "named": true
           },
           {
+            "type": "asyncBlock",
+            "named": true
+          },
+          {
             "type": "block",
             "named": true
           },
           {
             "type": "case",
+            "named": true
+          },
+          {
+            "type": "defer",
             "named": true
           },
           {
@@ -7959,6 +12726,18 @@
             "named": true
           },
           {
+            "type": "leave",
+            "named": true
+          },
+          {
+            "type": "lock",
+            "named": true
+          },
+          {
+            "type": "match",
+            "named": true
+          },
+          {
             "type": "raise",
             "named": true
           },
@@ -7968,6 +12747,14 @@
           },
           {
             "type": "statement",
+            "named": true
+          },
+          {
+            "type": "staticDef",
+            "named": true
+          },
+          {
+            "type": "syncBlock",
             "named": true
           },
           {
@@ -8005,7 +12792,19 @@
             "named": true
           },
           {
+            "type": "exprCase",
+            "named": true
+          },
+          {
             "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
             "named": true
           },
           {
@@ -8058,6 +12857,10 @@
           },
           {
             "type": "literalString",
+            "named": true
+          },
+          {
+            "type": "tupleLiteral",
             "named": true
           }
         ]
@@ -8099,11 +12902,19 @@
             "named": true
           },
           {
+            "type": "asyncBlock",
+            "named": true
+          },
+          {
             "type": "block",
             "named": true
           },
           {
             "type": "case",
+            "named": true
+          },
+          {
+            "type": "defer",
             "named": true
           },
           {
@@ -8127,6 +12938,18 @@
             "named": true
           },
           {
+            "type": "leave",
+            "named": true
+          },
+          {
+            "type": "lock",
+            "named": true
+          },
+          {
+            "type": "match",
+            "named": true
+          },
+          {
             "type": "raise",
             "named": true
           },
@@ -8136,6 +12959,14 @@
           },
           {
             "type": "statement",
+            "named": true
+          },
+          {
+            "type": "staticDef",
+            "named": true
+          },
+          {
+            "type": "syncBlock",
             "named": true
           },
           {
@@ -8173,7 +13004,19 @@
             "named": true
           },
           {
+            "type": "exprCase",
+            "named": true
+          },
+          {
             "type": "exprDot",
+            "named": true
+          },
+          {
+            "type": "exprIf",
+            "named": true
+          },
+          {
+            "type": "exprMatch",
             "named": true
           },
           {
@@ -8227,6 +13070,10 @@
           {
             "type": "literalString",
             "named": true
+          },
+          {
+            "type": "tupleLiteral",
+            "named": true
           }
         ]
       }
@@ -8248,6 +13095,14 @@
   },
   {
     "type": "#",
+    "named": false
+  },
+  {
+    "type": "$'",
+    "named": false
+  },
+  {
+    "type": "'",
     "named": false
   },
   {
@@ -8312,6 +13167,10 @@
     "named": true
   },
   {
+    "type": "kAlign",
+    "named": true
+  },
+  {
     "type": "kAnd",
     "named": true
   },
@@ -8344,7 +13203,23 @@
     "named": true
   },
   {
+    "type": "kAssignDivInt",
+    "named": true
+  },
+  {
+    "type": "kAssignMod",
+    "named": true
+  },
+  {
     "type": "kAssignMul",
+    "named": true
+  },
+  {
+    "type": "kAssignShl",
+    "named": true
+  },
+  {
+    "type": "kAssignShr",
     "named": true
   },
   {
@@ -8352,11 +13227,31 @@
     "named": true
   },
   {
+    "type": "kAsync",
+    "named": true
+  },
+  {
     "type": "kAt",
     "named": true
   },
   {
+    "type": "kAwait",
+    "named": true
+  },
+  {
     "type": "kBegin",
+    "named": true
+  },
+  {
+    "type": "kBitalign",
+    "named": true
+  },
+  {
+    "type": "kBitpacked",
+    "named": true
+  },
+  {
+    "type": "kBitsize",
     "named": true
   },
   {
@@ -8365,6 +13260,10 @@
   },
   {
     "type": "kCdecl",
+    "named": true
+  },
+  {
+    "type": "kChunk",
     "named": true
   },
   {
@@ -8393,6 +13292,10 @@
   },
   {
     "type": "kDefault",
+    "named": true
+  },
+  {
+    "type": "kDefer",
     "named": true
   },
   {
@@ -8433,6 +13336,10 @@
   },
   {
     "type": "kElse",
+    "named": true
+  },
+  {
+    "type": "kEmbed",
     "named": true
   },
   {
@@ -8580,6 +13487,10 @@
     "named": true
   },
   {
+    "type": "kLeave",
+    "named": true
+  },
+  {
     "type": "kLibrary",
     "named": true
   },
@@ -8588,11 +13499,19 @@
     "named": true
   },
   {
+    "type": "kLock",
+    "named": true
+  },
+  {
     "type": "kLt",
     "named": true
   },
   {
     "type": "kLte",
+    "named": true
+  },
+  {
+    "type": "kMatch",
     "named": true
   },
   {
@@ -8688,6 +13607,10 @@
     "named": true
   },
   {
+    "type": "kOtherwise",
+    "named": true
+  },
+  {
     "type": "kOut",
     "named": true
   },
@@ -8701,6 +13624,14 @@
   },
   {
     "type": "kPacked",
+    "named": true
+  },
+  {
+    "type": "kPad",
+    "named": true
+  },
+  {
+    "type": "kParallel",
     "named": true
   },
   {
@@ -8800,6 +13731,10 @@
     "named": true
   },
   {
+    "type": "kSize",
+    "named": true
+  },
+  {
     "type": "kSoftfloat",
     "named": true
   },
@@ -8813,6 +13748,10 @@
   },
   {
     "type": "kStdcall",
+    "named": true
+  },
+  {
+    "type": "kStep",
     "named": true
   },
   {
@@ -8832,6 +13771,10 @@
     "named": true
   },
   {
+    "type": "kSync",
+    "named": true
+  },
+  {
     "type": "kSysv_abi_cdecl",
     "named": true
   },
@@ -8841,6 +13784,10 @@
   },
   {
     "type": "kThen",
+    "named": true
+  },
+  {
+    "type": "kThreadstatic",
     "named": true
   },
   {
@@ -8860,11 +13807,23 @@
     "named": true
   },
   {
+    "type": "kTrylock",
+    "named": true
+  },
+  {
+    "type": "kTstatic",
+    "named": true
+  },
+  {
     "type": "kType",
     "named": true
   },
   {
     "type": "kUnimplemented",
+    "named": true
+  },
+  {
+    "type": "kUnion",
     "named": true
   },
   {
@@ -8900,6 +13859,10 @@
     "named": true
   },
   {
+    "type": "kWildcard",
+    "named": true
+  },
+  {
     "type": "kWinapi",
     "named": true
   },
@@ -8916,8 +13879,20 @@
     "named": true
   },
   {
+    "type": "kZeroinit",
+    "named": true
+  },
+  {
     "type": "pp",
     "named": true,
     "extra": true
+  },
+  {
+    "type": "{",
+    "named": false
+  },
+  {
+    "type": "}",
+    "named": false
   }
 ]

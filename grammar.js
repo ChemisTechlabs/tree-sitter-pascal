@@ -15,6 +15,8 @@ const fpc = true;
 const delphi = true;
 // Support FPC PasCocoa extensions (for objective c interopability)
 const objc = true;
+// Support the "Unleashed" dialect extensions.
+const unleashed = true;
 // Support generic types.
 const templates = delphi || fpc;
 // Try to support preprocessor better.
@@ -173,9 +175,19 @@ function statements(trailing) {
       ($) =>
         seq(
           $.kFor,
+          ...enable_if(
+            unleashed,
+            optional($.kParallel),
+            optional(seq($.kDefault, $.kVar)),
+          ),
           field("start", $.assignment),
           choice($.kTo, $.kDownto),
           field("end", $._expr),
+          ...enable_if(
+            unleashed,
+            optional(seq($.kStep, field("step", $._expr))),
+            optional(seq($.kChunk, field("chunk", $._expr))),
+          ),
           $.kDo,
           field("body", lastStatement($)),
         ),
@@ -186,13 +198,39 @@ function statements(trailing) {
       ($) =>
         seq(
           $.kFor,
-          field("iterator", $._expr),
+          field(
+            "iterator",
+            choice(
+              $._expr,
+              ...enable_if(
+                unleashed,
+                // Inline var iterator: `for var v in ...` / `for var (k, v) in ...`
+                seq($.kVar, choice($.identifier, $.tupleNames)),
+                // Tuple unpacking without an inline var: `for (k, v) in ...`
+                $.tupleNames,
+              ),
+            ),
+          ),
           $.kIn,
           field("iterable", $._expr),
           $.kDo,
           field("body", lastStatement($)),
         ),
     ],
+
+    ...enable_if(unleashed, [
+      rn("staticDef"),
+      ($) =>
+        // Unleashed: inline `static`, `threadstatic` / `tstatic` variable
+        // declarations, e.g. `static x: Integer := 0;` or `threadstatic n := 1;`
+        seq(
+          choice($.kStatic, $.kThreadstatic, $.kTstatic),
+          field("name", $.identifier),
+          optional(seq(":", field("type", $.typeref))),
+          optional(seq(choice($.kAssign, $.kEq), field("value", $._expr))),
+          ...semicolon,
+        ),
+    ]),
 
     [
       rn("exceptionHandler"),
@@ -257,18 +295,93 @@ function statements(trailing) {
       ($) =>
         prec(
           2,
-          seq(
-            $.kCase,
-            $._expr,
-            $.kOf,
-            repeat($.caseCase),
-            optional(tr($, "caseCase")),
-            optional(
-              seq($.kElse, optional(":"), optional(tr($, "_statements"))),
+          prec.dynamic(
+            1,
+            seq(
+              $.kCase,
+              $._expr,
+              $.kOf,
+              repeat($.caseCase),
+              optional(tr($, "caseCase")),
+              optional(
+                seq($.kElse, optional(":"), optional(tr($, "_statements"))),
+              ),
+              $.kEnd,
+              ...semicolon,
             ),
-            $.kEnd,
-            ...semicolon,
           ),
+        ),
+    ],
+
+    [
+      rn("matchCase"),
+      ($) =>
+        seq(
+          field("pattern", $.matchPattern),
+          ":",
+          field("body", lastStatement($)),
+        ),
+    ],
+
+    [
+      rn("match"),
+      ($) =>
+        prec(
+          2,
+          prec.dynamic(
+            1,
+            seq(
+              $.kMatch,
+              field("subject", $._expr),
+              $.kOf,
+              repeat($.matchCase),
+              optional(tr($, "matchCase")),
+              optional(
+                seq($.kElse, optional(":"), optional(tr($, "_statements"))),
+              ),
+              $.kEnd,
+              ...semicolon,
+            ),
+          ),
+        ),
+    ],
+
+    [
+      rn("lock"),
+      ($) =>
+        prec.right(
+          1,
+          seq(
+            choice($.kLock, $.kTrylock),
+            field("target", $._expr),
+            $.kDo,
+            field("body", tr($, "_statement")),
+            optional(seq($.kElse, field("elseBody", lastStatement($)))),
+          ),
+        ),
+    ],
+
+    [
+      rn("asyncBlock"),
+      ($) => prec.right(1, seq($.kAsync, field("body", tr($, "_statement")))),
+    ],
+
+    [
+      rn("syncBlock"),
+      ($) => prec.right(1, seq($.kSync, field("body", tr($, "_statement")))),
+    ],
+
+    [
+      rn("defer"),
+      ($) => prec.right(1, seq($.kDefer, field("body", tr($, "_statement")))),
+    ],
+
+    [
+      rn("leave"),
+      ($) =>
+        prec.right(
+          1,
+          seq($.kLeave, optional(field("value", $._expr)), ...semicolon),
         ),
     ],
 
@@ -316,6 +429,16 @@ function statements(trailing) {
           alias($[rn("foreach")], $.foreach),
           alias($[rn("try")], $.try),
           alias($[rn("case")], $.case),
+          ...enable_if(
+            unleashed,
+            alias($[rn("match")], $.match),
+            alias($[rn("lock")], $.lock),
+            alias($[rn("asyncBlock")], $.asyncBlock),
+            alias($[rn("syncBlock")], $.syncBlock),
+            alias($[rn("defer")], $.defer),
+            alias($[rn("leave")], $.leave),
+            alias($[rn("staticDef")], $.staticDef),
+          ),
           alias($[rn("block")], $.block),
           alias($[rn("with")], $.with),
           alias($[rn("raise")], $.raise),
@@ -364,6 +487,67 @@ module.exports = grammar({
     // make sense, but for Treesitter it does), so we need another conflict
     // here.
     //...enable_if(lambda, [ $.lambda ]),
+    // Unleashed dialect: statement forms of if/case/match clash with their
+    // expression forms, which can appear as expression statements.
+    ...enable_if(
+      unleashed,
+      [$.statementTr, $.exprCase],
+      [$.statementTr, $.exprMatch],
+      [$.statement, $.exprCase],
+      [$.statement, $.exprMatch],
+      // Unleashed statements with single-statement bodies can be ambiguous
+      // between their trailing and non-trailing variants; the resulting
+      // trees are identical after aliasing.
+      [$.lock, $.lockTr],
+      [$.asyncBlock, $.asyncBlockTr],
+      [$.syncBlock, $.syncBlockTr],
+      [$.defer, $.deferTr],
+      [$.whileTr],
+      [$.forTr],
+      [$.foreachTr],
+      [$.withTr],
+      [$.if, $.ifTr],
+      [$.ifTr, $.ifElseTr, $.exprIf],
+      [$.if, $.ifTr, $.ifElseTr, $.exprIf],
+      [$.if, $.ifElse, $.ifTr, $.ifElseTr, $.exprIf],
+      [$._statement, $._statementTr],
+      [$.statement, $.statementTr],
+      [$.block, $.blockTr],
+      [$.asm, $.asmTr],
+      [$.raise, $.raiseTr],
+      [$.goto, $.gotoTr],
+      [$.try, $.tryTr],
+      [$.case, $.caseTr],
+      [$.match, $.matchTr],
+      [$.repeat, $.repeatTr],
+      [$.while, $.whileTr],
+      [$.for, $.forTr],
+      [$.foreach, $.foreachTr],
+      [$.with, $.withTr],
+      [$.repeatTr, $.exprBinary],
+      [$.literalString],
+      // Unleashed: tuple types are ambiguous with enums of plain
+      // identifiers, e.g. `(a, b)` can be either.
+      [$._typeref, $.tupleTypeGroup, $.declEnumValue],
+      [$._typeref, $.declEnumValue],
+      [$._typeref, $.tupleTypeGroup],
+      // Unleashed: record field names vs C-style bitfield bit counts.
+      [$.declField, $.declBitfield],
+      // Unleashed: `Type(expr)` in type position vs the type-section keyword
+      // and tuple/enum member lists.
+      [$._ref, $._typeref, $.declEnumValue],
+      [$._ref, $._typeref],
+      [$._ref, $.declEnumValue],
+      // Unleashed: inline static/threadstatic declarations, trailing vs
+      // non-trailing variants.
+      [$.staticDef, $.staticDefTr],
+      // Unleashed: tuple destructuring targets / literals vs parenthesized
+      // expressions, e.g. `begin (x, y) := t; end;`
+      [$.tupleNames, $._ref],
+      // Unleashed: out-variable arguments `f(var x: T := v)` are ambiguous
+      // between completing after the type or taking an initializer.
+      [$.outVarArg],
+    ),
   ],
 
   rules: {
@@ -432,7 +616,12 @@ module.exports = grammar({
     assignment: ($) =>
       op.infix(
         1,
-        choice($._expr, $.varAssignDef),
+        choice(
+          $._expr,
+          $.varAssignDef,
+          // Unleashed: destructuring assignment, e.g. `(x, y) := (y, x);`
+          ...enable_if(unleashed, $.tupleNames),
+        ),
         choice(
           $.kAssign,
           ...enable_if(
@@ -442,11 +631,29 @@ module.exports = grammar({
             $.kAssignMul,
             $.kAssignDiv,
           ),
+          ...enable_if(
+            unleashed,
+            $.kAssignDivInt,
+            $.kAssignMod,
+            $.kAssignShl,
+            $.kAssignShr,
+          ),
         ),
         $._expr,
       ),
     varAssignDef: ($) =>
-      seq($.kVar, $.identifier, optional(seq(":", field("type", $.typeref)))),
+      seq(
+        $.kVar,
+        choice(
+          seq($.identifier, optional(seq(":", field("type", $.typeref)))),
+          // Unleashed: inline var tuple destructuring, `var (x, y) := t;`
+          ...enable_if(unleashed, $.tupleNames),
+        ),
+      ),
+    // Unleashed: tuple destructure target, `(x, y)`. Requires at least two
+    // names so that `(x)` stays a parenthesized expression.
+    tupleNames: ($) =>
+      seq("(", $.identifier, ",", delimited1($.identifier), ")"),
     varDef: ($) => seq($.kVar, $.identifier, ":", field("type", $.typeref)),
     label: ($) => seq($.identifier, ":"),
     caseLabel: ($) => seq(delimited1(choice($._expr, $.range)), ":"),
@@ -510,6 +717,13 @@ module.exports = grammar({
         alias($.exprAs, $.exprBinary),
         ...enable_if(templates, $.exprTpl),
         ...enable_if(lambda, $.lambda),
+        ...enable_if(
+          unleashed,
+          $.exprIf,
+          $.exprCase,
+          $.exprMatch,
+          $.tupleLiteral,
+        ),
       ),
 
     lambda: ($) =>
@@ -578,7 +792,30 @@ module.exports = grammar({
     // Pascal legacy string formatting for WriteLn(foo:4:3) etc.
     legacyFormat: ($) => repeat1(seq(":", $._expr)),
 
-    exprArgs: ($) => delimited1(seq($._expr, optional($.legacyFormat))),
+    exprArgs: ($) =>
+      delimited1(
+        seq(
+          choice(
+            $._expr,
+            // Unleashed: inline out-variable `f(var x)` and discard `f(_)`
+            ...enable_if(unleashed, $.outVarArg, $.discardArg),
+          ),
+          optional($.legacyFormat),
+        ),
+      ),
+
+    // Unleashed: `f(var x)` declares an out-variable at the call site; the
+    // type annotation and seed initializer are optional.
+    outVarArg: ($) =>
+      seq(
+        $.kVar,
+        field("name", $.identifier),
+        optional(seq(":", field("type", $.typeref))),
+        optional(seq($.kAssign, field("value", $._expr))),
+      ),
+
+    // Unleashed: `f(_)` discards an out value.
+    discardArg: ($) => $.kWildcard,
 
     exprBinary: ($) =>
       choice(
@@ -612,9 +849,76 @@ module.exports = grammar({
         op.prefix(4, $.kAdd, $._expr),
         op.prefix(4, $.kSub, $._expr),
         op.prefix(4, $.kAt, $._expr),
+        ...enable_if(unleashed, op.prefix(4, $.kAwait, $._expr)),
       ),
 
+    // Unleashed dialect: expression forms of if/case/match, which yield a
+    // value, e.g. `x := if c then 1 else 2;`
+    // The negative precedence makes the statement forms win the conflicts
+    // against these when both parses are possible.
+    exprIf: ($) =>
+      prec.right(
+        -1,
+        seq(
+          $.kIf,
+          field("condition", $._expr),
+          $.kThen,
+          field("then", $._expr),
+          $.kElse,
+          field("else", $._expr),
+        ),
+      ),
+
+    exprCase: ($) =>
+      prec(
+        -1,
+        seq(
+          $.kCase,
+          field("subject", $._expr),
+          $.kOf,
+          repeat1(seq($.caseLabel, field("value", $._expr), optional(";"))),
+          optional(
+            seq($.kElse, optional(":"), field("else", $._expr), optional(";")),
+          ),
+          $.kEnd,
+        ),
+      ),
+
+    exprMatch: ($) =>
+      prec(
+        -1,
+        seq(
+          $.kMatch,
+          field("subject", $._expr),
+          $.kOf,
+          repeat1(
+            seq(
+              field("pattern", $.matchPattern),
+              ":",
+              field("value", $._expr),
+              optional(";"),
+            ),
+          ),
+          optional(
+            seq($.kElse, optional(":"), field("else", $._expr), optional(";")),
+          ),
+          $.kEnd,
+        ),
+      ),
+
+    matchPattern: ($) =>
+      choice($.kWildcard, $.kOtherwise, delimited1(choice($._expr, $.range))),
+
     exprParens: ($) => prec.left(5, seq("(", $._expr, ")")),
+
+    // Unleashed: tuple literals, `(1, 2)` positional and `(a: 1, b: 2)`
+    // named. The low precedence keeps single-element parens in exprParens
+    // and parenthesized initializers in their own rules.
+    tupleLiteral: ($) =>
+      prec(-1, seq("(", delimited1($.tupleLiteralField, ","), ")")),
+
+    tupleLiteralField: ($) =>
+      choice($._expr, seq(field("name", $.identifier), ":", $._expr)),
 
     // Set or array literal
     exprBrackets: ($) => seq("[", delimited(choice($._expr, $.range)), "]"),
@@ -627,12 +931,19 @@ module.exports = grammar({
         choice(
           $.typeref,
           $.declMetaClass,
-          $.declEnum,
+          // Dynamic precedence: `(a, b)` in type position is ambiguous
+          // between an enum of plain identifiers and an unleashed tuple
+          // type; the enum wins for backward compatibility. Tuple types
+          // with named groups (`(x, y: integer)`) are unambiguous.
+          prec.dynamic(1, $.declEnum),
           $.declSet,
           $.declArray,
           $.declFile,
           $.declString,
           $.declProcRef,
+          // Unleashed: anonymous tuple types, `(integer, string)` /
+          // `(x, y: integer)`
+          ...enable_if(unleashed, $.declTuple),
         ),
       ),
 
@@ -649,12 +960,32 @@ module.exports = grammar({
         $.typerefDot,
         ...enable_if(templates, $.typerefTpl),
         $.typerefPtr,
+        // Unleashed: `Type(expr)` yields the static type of an expression
+        ...enable_if(unleashed, $.typerefTypeOf),
       ),
 
     typerefDot: ($) => op.infix(1, $._typeref, $.kDot, $._typeref),
     typerefTpl: ($) => op.args(1, $._typeref, $.kLt, $.typerefArgs, $.kGt),
     typerefPtr: ($) => op.prefix(1, $.kHat, $._typeref),
     typerefArgs: ($) => delimited1($._typeref),
+
+    // Unleashed: `Type(expr)` intrinsic as a type, e.g. `y: Type(x);`
+    typerefTypeOf: ($) => seq($.kType, "(", $._expr, ")"),
+
+    // Unleashed: anonymous tuple types. Groups are separated by `,` or `;`;
+    // a group is either a bare type (positional) or `name[, name...]: type`.
+    declTuple: ($) =>
+      seq("(", delimited1($.tupleTypeGroup, choice(",", ";")), ")"),
+
+    tupleTypeGroup: ($) =>
+      choice(
+        field("type", $.typeref),
+        seq(
+          field("name", delimited1($.identifier)),
+          ":",
+          field("type", $.typeref),
+        ),
+      ),
 
     // GENERIC TYPE DECLARATION --------------------------------------------
     //
@@ -686,12 +1017,45 @@ module.exports = grammar({
     _literal: ($) =>
       choice($.literalString, $.literalNumber, $.kNil, $.kTrue, $.kFalse),
     literalString: ($) => repeat1($._literalString),
-    _literalString: ($) => choice(/'[^']*'/, $.literalChar),
+    _literalString: ($) =>
+      choice(
+        /'[^']*'/,
+        $.literalChar,
+        ...enable_if(
+          unleashed,
+          /`[^`]*`/,
+          /'''[\s\S]*?'''/,
+          /"""[\s\S]*?"""/,
+          $.literalInterpolatedString,
+        ),
+      ),
+    literalInterpolatedString: ($) =>
+      seq(
+        "$'",
+        repeat(
+          choice(
+            /[^'{]+/,
+            // The braces need a higher lexical precedence than the `comment`
+            // extra, which would otherwise swallow `{expr}` as a comment.
+            seq(
+              token(prec(1, "{")),
+              $._expr,
+              optional(seq(":", $._expr)),
+              token(prec(1, "}")),
+            ),
+          ),
+        ),
+        "'",
+      ),
     literalChar: ($) => seq("#", $._literalInt),
     literalNumber: ($) => choice($._literalInt, $._literalFloat),
     _literalInt: () =>
-      choice(token.immediate(/[-+]?[0-9]+/), token.immediate(/\$[a-fA-F0-9]+/)),
-    _literalFloat: () => prec(10, /[-+]?[0-9]*\.?[0-9]+(e[+-]?[0-9]+)?/),
+      choice(
+        token.immediate(/[-+]?[0-9][0-9_]*/),
+        token.immediate(/\$[a-fA-F0-9][a-fA-F0-9_]*/),
+      ),
+    _literalFloat: () =>
+      prec(10, /[-+]?([0-9][0-9_]*)?\.?[0-9][0-9_]*(e[+-]?[0-9]+)?/),
 
     range: ($) => seq($._expr, "..", $._expr),
 
@@ -708,6 +1072,9 @@ module.exports = grammar({
         $.declLabels,
         $.declUses,
         $.declExports,
+        // Unleashed: `static` / `threadstatic` / `tstatic` declaration
+        // section before a routine body
+        ...enable_if(unleashed, $.declStatics),
 
         // Not actually valid syntax, but helps the parser recover:
         prec(-1, $.blockTr),
@@ -766,6 +1133,23 @@ module.exports = grammar({
 
     declVars: ($) =>
       seq(optional($.kClass), choice($.kVar, $.kThreadvar), repeat($.declVar)),
+
+    // Unleashed: `static` / `threadstatic` / `tstatic` declaration section,
+    // parallel to `var`, with optional `=` (compile-time) or `:=`
+    // (inferred) initializers.
+    declStatics: ($) =>
+      seq(
+        choice($.kStatic, $.kThreadstatic, $.kTstatic),
+        repeat1($.declStaticVar),
+      ),
+
+    declStaticVar: ($) =>
+      seq(
+        field("name", delimited1($.identifier)),
+        optional(seq(":", field("type", $.type))),
+        optional(seq(choice($.kEq, $.kAssign), field("value", $._initializer))),
+        ";",
+      ),
 
     declConsts: ($) =>
       seq(
@@ -871,10 +1255,16 @@ module.exports = grammar({
 
     declClass: ($) =>
       seq(
-        optional($.kPacked),
+        optional(choice($.kPacked, ...enable_if(unleashed, $.kBitpacked))),
         optional(choice($.kAbstract, $.kSealed)),
         choice(
           $.kClass,
+          // Unleashed: `bitpacked record of T` establishes a default field
+          // type for C-style bitfields inside.
+          ...enable_if(
+            unleashed,
+            seq($.kRecord, optional(seq($.kOf, $.typeref))),
+          ),
           $.kRecord,
           $.kObject,
           ...enable_if(objc, $.kObjcclass, $.kObjccategory, $.kObjcprotocol),
@@ -893,6 +1283,8 @@ module.exports = grammar({
             ),
           ),
         ),
+        // Unleashed: `bitpacked record of T` establishes a default field
+        // type for C-style bitfields inside.
         field("parent", optional(seq("(", delimited($.typeref), ")"))),
         optional($._declClass),
       ),
@@ -937,16 +1329,108 @@ module.exports = grammar({
         optional($._classDeclarations),
       ),
 
-    _declFields: ($) => repeat1($.declField),
+    _declFields: ($) =>
+      repeat1(
+        choice(
+          $.declField,
+          // Unleashed composable records
+          ...enable_if(
+            unleashed,
+            $.declEmbed,
+            $.declUnion,
+            $.declAnonRecord,
+            $.declBitfield,
+            $.declPad,
+          ),
+        ),
+      ),
 
     declField: ($) =>
       seq(
         ...enable_if(rtti, optional($.rttiAttributes)),
-        field("name", delimited1($.identifier)),
+        field(
+          "name",
+          delimited1(
+            choice(
+              $.identifier,
+              // Unleashed: `embed` / `union` / `pad` are contextual
+              // keywords; keep them usable as field names.
+              ...enable_if(
+                unleashed,
+                alias($.kEmbed, $.identifier),
+                alias($.kUnion, $.identifier),
+                alias($.kPad, $.identifier),
+              ),
+            ),
+          ),
+        ),
         ":",
         field("type", $.type),
         field("defaultValue", optional($.defaultValue)),
         ";",
+      ),
+
+    // Unleashed: anonymous embed, `embed TPoint;` — flattens the embedded
+    // record's fields into the enclosing record scope.
+    declEmbed: ($) => seq($.kEmbed, field("type", $.typeref), ";"),
+
+    // Unleashed: C-style untagged memory overlap. Each element between
+    // `union` and `end;` is one overlapping variant; optional modifiers
+    // `of T`, `size N`, `bitsize N`, `align N`, `bitalign N` follow the
+    // `union` keyword.
+    declUnion: ($) =>
+      seq(
+        $.kUnion,
+        repeat($.unionModifier),
+        repeat1($._recordElement),
+        $.kEnd,
+        ";",
+      ),
+
+    unionModifier: ($) =>
+      choice(
+        seq($.kOf, $.typeref),
+        seq($.kSize, $._expr),
+        seq($.kBitsize, $._expr),
+        seq($.kAlign, $._expr),
+        seq($.kBitalign, $._expr),
+      ),
+
+    // Unleashed: inline anonymous record body, `record ... end;`, also with
+    // `packed` / `bitpacked` prefixes; `bitpacked record of T` enables the
+    // C-style bitfield shorthand inside.
+    declAnonRecord: ($) =>
+      seq(
+        optional(choice($.kPacked, $.kBitpacked)),
+        $.kRecord,
+        optional(seq($.kOf, $.typeref)),
+        repeat($._recordElement),
+        $.kEnd,
+        ";",
+      ),
+
+    // Unleashed: C-style bitfield, `flags: 4;` — a bit count instead of a
+    // type. Restricted to literal bit counts so that it cannot be confused
+    // with a regular field declaration.
+    declBitfield: ($) =>
+      seq(
+        field("name", delimited1($.identifier)),
+        ":",
+        field("bits", $.literalNumber),
+        ";",
+      ),
+
+    // Unleashed: anonymous padding / alignment marker in bitfield records.
+    declPad: ($) => seq($.kPad, field("count", $.literalNumber), ";"),
+
+    _recordElement: ($) =>
+      choice(
+        $.declField,
+        $.declEmbed,
+        $.declAnonRecord,
+        $.declBitfield,
+        $.declPad,
+        $.declUnion,
       ),
 
     declProp: ($) =>
@@ -1190,6 +1674,9 @@ module.exports = grammar({
         ),
 
         ...enable_if(delphi, field("dispid", seq($.kDispId, $._expr))),
+
+        // Unleashed: zero-initialize every local at routine entry
+        ...enable_if(unleashed, $.kZeroinit),
       ),
 
     rttiAttributes: ($) =>
@@ -1408,6 +1895,38 @@ module.exports = grammar({
     kIfdef: () => /ifdef/i,
     kIfndef: () => /ifndef/i,
     kEndif: () => /endif/i,
+
+    // Unleashed dialect
+    kAsync: () => /async/i,
+    kAwait: () => /await/i,
+    kMatch: () => /match/i,
+    kOtherwise: () => /otherwise/i,
+    kLock: () => /lock/i,
+    kTrylock: () => /trylock/i,
+    kDefer: () => /defer/i,
+    kAutofree: () => /autofree/i,
+    kThreadstatic: () => /threadstatic/i,
+    kTstatic: () => /tstatic/i,
+    kStep: () => /step/i,
+    kLeave: () => /leave/i,
+    kEmbed: () => /embed/i,
+    kUnion: () => /union/i,
+    kBitpacked: () => /bitpacked/i,
+    kPad: () => /pad/i,
+    kSize: () => /size/i,
+    kAlign: () => /align/i,
+    kBitsize: () => /bitsize/i,
+    kBitalign: () => /bitalign/i,
+    kZeroinit: () => /zeroinit/i,
+    kSync: () => /sync/i,
+    kParallel: () => /parallel/i,
+    kChunk: () => /chunk/i,
+    kWildcard: () => "_",
+
+    kAssignDivInt: () => /div=/i, // Unleashed
+    kAssignMod: () => /mod=/i, // Unleashed
+    kAssignShl: () => /shl=/i, // Unleashed
+    kAssignShr: () => /shr=/i, // Unleashed
 
     identifier: () => /[&]?[a-zA-Z_]+[0-9_a-zA-Z]*/,
 
