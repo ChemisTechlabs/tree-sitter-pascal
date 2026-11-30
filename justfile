@@ -103,7 +103,7 @@ bindings:
 
 # Push with jj. jj git push does not run git hooks, so validate any v* tags
 # that are not yet on the remote through the same scripts/check-release.sh
-# the pre-push hook uses. Usage: just push [jj git push args...]
+# the pre-commit pre-push hook uses. Usage: just push [jj git push args...]
 push *ARGS:
     #!/usr/bin/env bash
     set -euo pipefail
@@ -115,7 +115,7 @@ push *ARGS:
     jj git push {{ARGS}}
 
 # All CI gates in one recipe, using the npm-pinned tree-sitter CLI.
-# .github/workflows/ci.yml and .githooks/pre-push both run `just check`
+# .github/workflows/ci.yml and the pre-commit pre-push hook both run `just check`
 # so the pipeline and the push hook can never drift apart.
 check: lint-queries lint-grammar fmt-check-grammar
     npx tree-sitter generate

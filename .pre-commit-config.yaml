@@ -1,0 +1,10 @@
+repos:
+  - repo: local
+    hooks:
+      - id: check-release-tags
+        name: check-release (pushed v* tags)
+        entry: ./scripts/pre-push-check.sh
+        language: system
+        stages: [pre-push]
+        pass_filenames: false
+        always_run: true
