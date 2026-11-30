@@ -6,6 +6,19 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-11-30
+
+### Added
+
+- Support Unleashed Pascal dialect (`{$mode unleashed}`)
+  - Context-sensitive keywords: `match`, `lock`, `trylock`, `defer`, `leave`, `async`, `sync`, `await`, `parallel`, `step`, `chunk`, `otherwise`, `embed`, `union`, `pad`, `bitpacked`, `static`, `threadstatic`/`tstatic`, `zeroinit`
+  - Statements: match statements and expressions, lock/trylock statements, async/sync blocks, await/defer/leave statements, `for parallel` loops with `step`/`chunk`
+  - Tuples: for-in tuple destructuring, tuple types/literals/destructuring assignments
+  - Composable records: `embed`, `union`, `bitpacked`, C99 flexible array members
+  - Variables and properties: auto-properties, inline `var` declarations with initializers, `static`/`threadstatic` variables, out-variable shorthand and discard arguments
+  - Operators and literals: compound assignment operators (`div=`, `mod=`, `shl=`, `shr=`), string interpolation (`$'...'`), backtick and triple-quote multiline strings, digit separators in numeric literals
+  - Types and intrinsics: `Int128`/`UInt128` types, `Type(expr)` intrinsics in type positions
+
 ## [0.13.1] - 2026-11-29
 
 ### Added
