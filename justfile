@@ -95,6 +95,10 @@ test: lint-queries lint-grammar fmt-check-grammar
     tree-sitter test
     tree-sitter parse examples/* --quiet --time
 
+# Regenerate parser and binding artifacts manually before a release.
+bindings:
+    ./scripts/generate-bindings.sh
+
 # All CI gates in one recipe, using the npm-pinned tree-sitter CLI.
 # .github/workflows/ci.yml and .githooks/pre-push both run `just check`
 # so the pipeline and the push hook can never drift apart.
